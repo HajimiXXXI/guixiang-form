@@ -1,0 +1,3078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>灰与微光的彼端 —— 苏醒前问询</title>
+  <style>
+    :root {
+      --paper-bg: #f4f1ea;
+      --paper-card: rgba(252, 250, 245, 0.94);
+      --paper-soft: rgba(239, 235, 225, 0.85);
+      --ink-main: #2c3035;
+      --ink-sub: #5f666f;
+      --ink-light: #878e97;
+      --line-pencil: rgba(68, 76, 87, 0.18);
+      --watercolor-blue: #587d97;
+      --watercolor-sage: #6a887a;
+      --watercolor-ochre: #a6824e;
+      --watercolor-rose: #b06a63;
+      --watercolor-plum: #6d5873;
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body.night-mode {
+      --paper-bg: #171c24;
+      --paper-card: rgba(27, 33, 43, 0.95);
+      --paper-soft: rgba(38, 46, 58, 0.9);
+      --ink-main: #dde2e8;
+      --ink-sub: #a3aebc;
+      --ink-light: #7c8796;
+      --line-pencil: rgba(164, 182, 204, 0.2);
+      --watercolor-blue: #7aa3bf;
+      --watercolor-sage: #7fa394;
+      --watercolor-ochre: #c29c64;
+      --watercolor-rose: #c7837c;
+      --watercolor-plum: #a48cad;
+      background-color: #13171f;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(88, 125, 151, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(106, 136, 122, 0.12) 0%, transparent 42%),
+        linear-gradient(180deg, #161b23 0%, #11151c 100%);
+    }
+
+    body.night-mode .book-title,
+    body.night-mode .field-title,
+    body.night-mode .opt-name,
+    body.night-mode .quiz-q,
+    body.night-mode .archetype-title,
+    body.night-mode .mode-title,
+    body.night-mode details.fold-box summary { color: #e8edf2; }
+
+    body.night-mode .whisper-note,
+    body.night-mode .mode-card,
+    body.night-mode .height-box,
+    body.night-mode .opt-card,
+    body.night-mode .grade-btn,
+    body.night-mode .quiz-sheet,
+    body.night-mode .quiz-choice,
+    body.night-mode .result-hero,
+    body.night-mode details.fold-box,
+    body.night-mode .echo-preview,
+    body.night-mode .bookmark-bar,
+    body.night-mode .edit-tab-btn,
+    body.night-mode input[type="text"],
+    body.night-mode input[type="number"],
+    body.night-mode textarea {
+      background: rgba(33, 40, 52, 0.88);
+      color: var(--ink-main);
+    }
+
+    body.night-mode .chip,
+    body.night-mode .dim-pill,
+    body.night-mode .talent-preview-note,
+    body.night-mode .evil-meter,
+    body.night-mode .step-tag {
+      background: rgba(22, 27, 36, 0.86);
+    }
+
+    body.night-mode .hero-oneline,
+    body.night-mode .dual-pick-tip { color: #b7d0e2; }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink-main);
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(120, 161, 188, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(142, 171, 154, 0.18) 0%, transparent 42%),
+        linear-gradient(180deg, #f6f3ec 0%, #ede9df 100%);
+      display: flex;
+      justify-content: center;
+      padding: 12px 8px 28px;
+      line-height: 1.62;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 680px;
+      background: var(--paper-card);
+      border: 1px solid var(--line-pencil);
+      border-radius: 14px;
+      box-shadow: 0 8px 26px rgba(45, 49, 54, 0.08);
+      overflow: hidden;
+    }
+
+    .top-wash {
+      padding: 15px 18px 12px;
+      background: linear-gradient(135deg, rgba(196, 170, 134, 0.16), rgba(120, 161, 188, 0.14));
+      border-bottom: 1px solid var(--line-pencil);
+      transition: background 0.45s ease;
+    }
+
+    .sheet[data-step="2"] .top-wash { background: linear-gradient(135deg, rgba(140, 168, 176, 0.15), rgba(142, 171, 154, 0.11)); }
+    .sheet[data-step="3"] .top-wash { background: linear-gradient(135deg, rgba(108, 142, 166, 0.17), rgba(114, 132, 148, 0.13)); }
+    .sheet[data-step="4"] .top-wash { background: linear-gradient(135deg, rgba(92, 120, 145, 0.2), rgba(95, 108, 124, 0.15)); }
+    .sheet[data-step="5"] .top-wash { background: linear-gradient(135deg, rgba(74, 92, 112, 0.24), rgba(76, 84, 96, 0.18)); }
+
+    .header-tools { display: flex; align-items: center; gap: 6px; }
+    .theme-btn {
+      font-size: 0.72rem;
+      color: var(--ink-sub);
+      border: 1px solid var(--line-pencil);
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+    body.night-mode .theme-btn { background: rgba(34, 42, 54, 0.8); color: var(--ink-main); }
+
+    .bookmark-bar {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+      background: var(--paper-card);
+      border: 1px solid var(--line-pencil);
+      border-left: 3px solid var(--watercolor-sage);
+      border-radius: 10px;
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      box-shadow: 0 4px 14px rgba(45, 49, 54, 0.08);
+    }
+    .bookmark-bar.active { display: flex; }
+
+    .whisper-flash {
+      min-height: 22px;
+      font-size: 0.79rem;
+      color: var(--watercolor-blue);
+      font-family: var(--serif);
+      margin-bottom: 8px;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .whisper-flash.show { opacity: 1; }
+
+    .review-list { display: flex; flex-direction: column; gap: 7px; }
+    .review-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.79rem;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: rgba(244, 241, 234, 0.65);
+    }
+    body.night-mode .review-row { background: rgba(22, 27, 36, 0.75); }
+    .review-jump {
+      flex-shrink: 0;
+      border: 1px solid rgba(88, 125, 151, 0.35);
+      background: transparent;
+      color: var(--watercolor-blue);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+    .seg-btn {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line-pencil);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.78rem;
+      color: var(--ink-main);
+    }
+    body.night-mode .seg-btn { background: rgba(33, 40, 52, 0.85); }
+    .seg-btn.selected {
+      background: rgba(88, 125, 151, 0.14);
+      border-color: var(--watercolor-blue);
+    }
+    .seg-btn strong { display: block; font-size: 0.82rem; margin-bottom: 2px; }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .book-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #24282d;
+      letter-spacing: 1px;
+    }
+
+    .step-tag {
+      font-size: 0.75rem;
+      color: var(--watercolor-blue);
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 2px 9px;
+      border: 1px solid rgba(88, 125, 151, 0.32);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(68, 76, 87, 0.1);
+      border-radius: 999px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-ink {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--watercolor-blue), var(--watercolor-sage));
+      transition: width 0.3s ease;
+    }
+
+    .body-wrap {
+      padding: 16px 18px 20px;
+    }
+
+    .whisper-note {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(88, 125, 151, 0.22);
+      border-left: 3px solid var(--watercolor-blue);
+      border-radius: 4px 10px 10px 4px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .whisper-speaker {
+      font-family: var(--serif);
+      font-size: 0.78rem;
+      color: var(--watercolor-blue);
+      margin-bottom: 4px;
+    }
+
+    .whisper-text {
+      font-size: 0.89rem;
+      color: var(--ink-main);
+      white-space: pre-line;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: pageTurn 0.25s ease;
+    }
+
+    @keyframes pageTurn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 入口双模式切换条 */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mode-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line-pencil);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-card.selected {
+      background: rgba(88, 125, 151, 0.13);
+      border-color: var(--watercolor-blue);
+    }
+
+    .mode-title {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #243440;
+      margin-bottom: 2px;
+    }
+
+    .mode-desc {
+      font-size: 0.76rem;
+      color: var(--ink-sub);
+    }
+
+    .field-block {
+      margin-bottom: 16px;
+    }
+
+    .field-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .field-title {
+      display: block;
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #25292e;
+      margin-bottom: 5px;
+    }
+
+    .field-title-row .field-title { margin-bottom: 0; }
+
+    .field-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-sub);
+      margin-bottom: 8px;
+    }
+
+    .name-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line-pencil);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: var(--ink-main);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus {
+      border-color: var(--watercolor-blue);
+      box-shadow: 0 0 0 3px rgba(88, 125, 151, 0.14);
+    }
+
+    .btn-mini {
+      flex-shrink: 0;
+      background: var(--paper-soft);
+      border: 1px solid var(--line-pencil);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      background: rgba(88, 125, 151, 0.12);
+      border-color: var(--watercolor-blue);
+    }
+
+    .btn-dice {
+      background: rgba(106, 136, 122, 0.12);
+      border: 1px solid rgba(106, 136, 122, 0.42);
+      color: #305044;
+    }
+
+    /* 精准身高盒 */
+    .height-box {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line-pencil);
+      border-radius: 10px;
+      padding: 12px 13px;
+    }
+
+    .height-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .height-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .height-input-wrap input[type="number"] {
+      width: 82px;
+      text-align: center;
+      font-weight: 600;
+      padding: 6px 8px;
+      font-size: 0.96rem;
+    }
+
+    .height-unit { font-size: 0.84rem; color: var(--ink-sub); font-weight: 600; }
+
+    .height-judge-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--watercolor-blue);
+      background: rgba(88, 125, 151, 0.11);
+      border: 1px solid rgba(88, 125, 151, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .height-slider { width: 100%; accent-color: var(--watercolor-blue); margin-bottom: 5px; }
+    .height-scale { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--ink-light); margin-bottom: 6px; }
+    .height-note { font-size: 0.79rem; color: var(--ink-sub); line-height: 1.5; }
+
+    .opt-list { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .opt-list.two-col { grid-template-columns: repeat(2, 1fr); }
+
+    .opt-card {
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line-pencil);
+      border-radius: 9px;
+      padding: 9px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      color: var(--ink-main);
+    }
+
+    .opt-card:hover { background: rgba(255, 255, 255, 0.98); border-color: rgba(88, 125, 151, 0.45); }
+    .opt-card.selected {
+      background: rgba(88, 125, 151, 0.12);
+      border-color: var(--watercolor-blue);
+      box-shadow: 0 2px 8px rgba(88, 125, 151, 0.12);
+    }
+
+    .opt-name { font-size: 0.89rem; font-weight: 600; color: #24282d; margin-bottom: 2px; }
+    .opt-desc { font-size: 0.77rem; color: var(--ink-sub); line-height: 1.46; }
+
+    /* S 到 E 天赋横排 */
+    .grade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .grade-btn {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line-pencil);
+      border-radius: 9px;
+      padding: 8px 5px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .grade-btn.selected { background: rgba(88, 125, 151, 0.14); border-color: var(--watercolor-blue); }
+    .grade-letter { font-family: var(--serif); font-size: 1.08rem; font-weight: 700; line-height: 1.2; }
+    .grade-btn[data-value="S"] .grade-letter { color: #8c5a2b; }
+    .grade-btn[data-value="A"] .grade-letter { color: #39627c; }
+    .grade-btn[data-value="B"] .grade-letter { color: #3d6b59; }
+    .grade-btn[data-value="C"] .grade-letter { color: #4e5660; }
+    .grade-btn[data-value="D"] .grade-letter { color: #7a685b; }
+    .grade-btn[data-value="E"] .grade-letter { color: #8b4c49; }
+    .grade-sub { font-size: 0.73rem; color: var(--ink-sub); margin-top: 2px; }
+
+    .talent-preview-note {
+      background: rgba(244, 241, 234, 0.88);
+      border: 1px solid rgba(68, 76, 87, 0.12);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      color: var(--ink-sub);
+      line-height: 1.5;
+    }
+
+    /* 问答卡片 */
+    .quiz-sheet {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line-pencil);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-num { font-family: var(--serif); font-size: 0.82rem; color: var(--watercolor-blue); font-weight: 600; }
+
+    .quiz-dots { display: flex; gap: 4px; margin-bottom: 11px; }
+    .quiz-dot {
+      flex: 1;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(68, 76, 87, 0.12);
+      cursor: pointer;
+    }
+    .quiz-dot.done { background: rgba(106, 136, 122, 0.65); }
+    .quiz-dot.current { background: var(--watercolor-blue); }
+
+    .btn-skip {
+      background: transparent;
+      border: 1px dashed rgba(88, 125, 151, 0.48);
+      color: var(--watercolor-blue);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .quiz-q {
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      color: #22262b;
+      margin-bottom: 12px;
+      line-height: 1.62;
+      white-space: pre-line;
+    }
+
+    .quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+
+    .quiz-choice {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line-pencil);
+      border-radius: 9px;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.86rem;
+      color: var(--ink-main);
+      cursor: pointer;
+      line-height: 1.52;
+    }
+
+    .quiz-choice.selected {
+      background: rgba(88, 125, 151, 0.13);
+      border-color: var(--watercolor-blue);
+      font-weight: 500;
+    }
+
+    /* 第四幕：轻首屏（一句批注 + 两条推荐 + 直接确认 / 单项修改），详情折叠 */
+    .result-hero {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line-pencil);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .archetype-title {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #23272c;
+    }
+
+    .badge {
+      font-size: 0.73rem;
+      color: var(--watercolor-blue);
+      background: rgba(88, 125, 151, 0.1);
+      border: 1px solid rgba(88, 125, 151, 0.26);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    .hero-oneline {
+      font-family: var(--serif);
+      font-size: 0.91rem;
+      color: #243847;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      font-size: 0.76rem;
+      color: var(--ink-main);
+      background: rgba(244, 241, 234, 0.92);
+      border: 1px solid rgba(68, 76, 87, 0.16);
+      border-radius: 7px;
+      padding: 4px 8px;
+    }
+
+    .chip strong { color: var(--watercolor-blue); }
+
+    /* 双候选接近提示 */
+    .dual-pick-box {
+      background: rgba(235, 241, 244, 0.72);
+      border: 1px dashed rgba(88, 125, 151, 0.45);
+      border-radius: 9px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+
+    .dual-pick-tip {
+      font-size: 0.78rem;
+      color: #365063;
+      margin-bottom: 7px;
+    }
+
+    .dual-pick-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    /* 折叠详情块（避免手机端一页飙到2400px） */
+    details.fold-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line-pencil);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    details.fold-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 13px;
+      font-family: var(--serif);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #293640;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    details.fold-box summary::-webkit-details-marker { display: none; }
+
+    details.fold-box summary::after {
+      content: "展开";
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      color: var(--watercolor-blue);
+      font-weight: 500;
+    }
+
+    details.fold-box[open] summary::after { content: "收起"; }
+
+    .fold-inner {
+      padding: 0 13px 13px;
+      border-top: 1px solid rgba(68, 76, 87, 0.1);
+      padding-top: 11px;
+    }
+
+    /* 单项修改器切换栏（避免滚动套滚动） */
+    .edit-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .edit-tab-btn {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(176, 106, 99, 0.36);
+      color: #7c3b35;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .edit-tab-btn.active {
+      background: rgba(176, 106, 99, 0.16);
+      border-color: var(--watercolor-rose);
+    }
+
+    .inline-editor {
+      display: none;
+      background: rgba(176, 106, 99, 0.05);
+      border: 1px solid rgba(176, 106, 99, 0.28);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .inline-editor.open { display: block; animation: pageTurn 0.2s ease; }
+
+    .inline-feedback {
+      font-size: 0.78rem;
+      color: #305044;
+      background: rgba(106, 136, 122, 0.12);
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 9px;
+      display: none;
+    }
+
+    .inline-feedback.show { display: block; }
+
+    .radar-wrap { width: 100%; max-width: 260px; margin: 2px auto 8px; }
+    .radar-wrap svg { width: 100%; height: auto; display: block; }
+
+    .dim-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 11px; }
+    .dim-pill {
+      background: rgba(244, 241, 234, 0.88);
+      border: 1px solid rgba(68, 76, 87, 0.12);
+      border-radius: 7px;
+      padding: 4px 5px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--ink-sub);
+    }
+    .dim-pill strong { color: var(--ink-main); margin-left: 3px; }
+
+    .evil-meter {
+      background: rgba(244, 241, 234, 0.76);
+      border: 1px solid rgba(109, 88, 115, 0.22);
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+    .evil-top { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 5px; }
+    .evil-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(106, 136, 122, 0.32), rgba(168, 152, 124, 0.35), rgba(163, 78, 74, 0.48));
+      overflow: hidden;
+    }
+    .evil-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6b8779, #8d748f, #9c4a46);
+    }
+    .evil-desc { margin-top: 5px; font-size: 0.76rem; color: var(--ink-sub); }
+
+    .apt-list { display: flex; flex-direction: column; gap: 7px; }
+    .apt-row-head { display: flex; justify-content: space-between; font-size: 0.79rem; margin-bottom: 2px; }
+    .apt-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(68, 76, 87, 0.11); overflow: hidden; }
+    .apt-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7f9fb5, #587d97); }
+    .apt-fill.top { background: linear-gradient(90deg, #6a887a, #4d738d); }
+
+    .essay-text { font-size: 0.85rem; color: var(--ink-main); line-height: 1.7; white-space: pre-line; }
+
+    .slider-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--watercolor-plum); }
+    .slider-val { font-size: 0.8rem; font-weight: 600; color: var(--watercolor-plum); min-width: 78px; text-align: right; }
+
+    /* 终幕输出与清晰复制反馈 */
+    .copy-alert {
+      display: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      margin-bottom: 10px;
+    }
+    .copy-alert.ok {
+      display: block;
+      background: rgba(106, 136, 122, 0.14);
+      border: 1px solid rgba(106, 136, 122, 0.45);
+      color: #294c3e;
+    }
+    .copy-alert.warn {
+      display: block;
+      background: rgba(176, 106, 99, 0.14);
+      border: 1px solid rgba(176, 106, 99, 0.45);
+      color: #7d3630;
+    }
+
+    .archive-box {
+      min-height: 210px;
+      font-family: "Consolas", var(--sans);
+      font-size: 0.82rem;
+      line-height: 1.62;
+      background: rgba(255, 255, 255, 0.96);
+      resize: vertical;
+    }
+
+    .echo-preview {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(88, 125, 151, 0.25);
+      border-left: 3px solid var(--watercolor-sage);
+      border-radius: 4px 10px 10px 4px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: var(--ink-main);
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 96px;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-main {
+      background: var(--watercolor-blue);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(88, 125, 151, 0.22);
+    }
+
+    .btn-sub {
+      flex: 0 0 auto;
+      min-width: 78px;
+      background: var(--paper-soft);
+      color: var(--ink-main);
+      border: 1px solid var(--line-pencil);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #2c3035;
+      color: #f7f5f0;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (min-width: 600px) {
+      body { padding: 26px 18px 48px; }
+      .opt-list { grid-template-columns: repeat(2, 1fr); }
+      .opt-list.three-col { grid-template-columns: repeat(3, 1fr); }
+      .grade-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    @media (max-width: 440px) {
+      body { padding: 6px 5px 20px; }
+      .top-wash { padding: 12px 13px 10px; }
+      .body-wrap { padding: 13px 13px 16px; }
+      .book-title { font-size: 1.04rem; }
+      .dual-pick-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bookmark-bar" id="bookmarkBar">
+    <span id="bookmarkText">已确认开局档案</span>
+    <button type="button" class="btn-mini" onclick="expandFromBookmark()">展开表单</button>
+  </div>
+
+  <div class="sheet" id="appSheet" data-step="1">
+    <header class="top-wash">
+      <div class="header-row">
+        <div class="book-title">灰与微光的彼端</div>
+        <div class="header-tools">
+          <button type="button" class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()">夜灯</button>
+          <div class="step-tag" id="stepTag">第一幕 / 共五幕</div>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-ink" id="progressInk"></div>
+      </div>
+    </header>
+
+    <main class="body-wrap">
+      <!-- 第一幕：入口分流 + 名字、性别、年龄 -->
+      <section class="step-panel active" id="step1">
+        <div class="whisper-note">
+          <div class="whisper-speaker">微光里的声音</div>
+          <div class="whisper-text">
+            醒一醒啦，迷路的小家伙。趁着那阵白光还没彻底散开，先借你一点时间陪我聊几句嘛。如果你愿意配合，我就慢悠悠问你十个小问题；要是实在等不及想早点睁眼，直接把自己的轮廓定下来也行哦。
+          </div>
+        </div>
+
+        <div class="mode-switch" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));">
+          <button type="button" class="mode-card selected" id="modeQuizBtn" onclick="setEntryMode('quiz')">
+            <div class="mode-title">听她问完</div>
+            <div class="mode-desc">十个短情景问答，带首幕回声与评注</div>
+          </button>
+          <button type="button" class="mode-card" id="modeDirectBtn" onclick="setEntryMode('direct')">
+            <div class="mode-title">直接捏人</div>
+            <div class="mode-desc">跳过问答，直接自定外形与强度</div>
+          </button>
+          <button type="button" class="mode-card" id="modeBlindBtn" onclick="triggerBlindRoll()">
+            <div class="mode-title">闭眼肉穿</div>
+            <div class="mode-desc">一键全随机生成，直接进入确认页</div>
+          </button>
+        </div>
+
+        <div class="field-block">
+          <label class="field-title" for="charName">舌尖上唯一残存的那个名字</label>
+          <div class="name-row">
+            <input type="text" id="charName" placeholder="例如：哈鲁托、希尔维、卡兹马……" maxlength="20" oninput="onNameInput(this.value)" />
+            <button type="button" class="btn-mini" onclick="pickRandomName()">随机拾取</button>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-title">你还记得之前是一位少年，还是少女吗？</span>
+          <div class="opt-list three-col two-col" id="genderOptions">
+            <button type="button" class="opt-card" data-value="男性">
+              <div class="opt-name">少年 / 男性</div>
+              <div class="opt-desc">印象里是男生的模样</div>
+            </button>
+            <button type="button" class="opt-card" data-value="女性">
+              <div class="opt-name">少女 / 女性</div>
+              <div class="opt-desc">印象里是女生的模样</div>
+            </button>
+            <button type="button" class="opt-card" data-value="中性">
+              <div class="opt-name">模糊 / 中性</div>
+              <div class="opt-desc">不太在意性别标签</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-title">照见倒影时，你看起来大概处于哪段年纪？</span>
+          <span class="field-sub">年龄只影响陌生人第一眼找谁搭话、怎么看你，不替你包办队长职位。</span>
+          <div class="opt-list" id="ageOptions">
+            <button type="button" class="opt-card" data-value="teen">
+              <div class="opt-name">16到17岁（少年少女）</div>
+              <div class="opt-desc">像刚离开教室的高中生，眼神清亮，容易被年长者先当成孩子看。</div>
+            </button>
+            <button type="button" class="opt-card" data-value="young">
+              <div class="opt-name">18到22岁（年轻模样）</div>
+              <div class="opt-desc">像大学生或刚步入社会的人，比少年少女稳一些，容易和同龄人搭话。</div>
+            </button>
+            <button type="button" class="opt-card" data-value="adult">
+              <div class="opt-name">23到29岁（青年上班族）</div>
+              <div class="opt-desc">神态带着几分经历过工作磨砺的克制，慌乱时旁人容易先看你的脸色。</div>
+            </button>
+            <button type="button" class="opt-card" data-value="veteran">
+              <div class="opt-name">30到38岁（成熟大人）</div>
+              <div class="opt-desc">眉眼沉稳，话还没说出口，茫然的新人就容易下意识把你当主心骨。</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-bar">
+          <button type="button" class="btn btn-main" onclick="goStep(2)">继续确认外形与底子</button>
+        </div>
+      </section>
+
+      <!-- 第二幕：精准身高、体格习惯、站位直觉、S~E天赋、先天特质 -->
+      <section class="step-panel" id="step2">
+        <div class="whisper-note">
+          <div class="whisper-speaker">微光里的声音</div>
+          <div class="whisper-text" id="step2WhisperText">好，记在本子上了哦。现在低头打量一下自己吧——身高、体型，还有这副身体里藏着的底子和小毛病，都顺手确认一遍。</div>
+        </div>
+        <div class="field-block">
+          <span class="field-title">这副身体的精准身高（140 到 205 cm）</span>
+          <div class="height-box">
+            <div class="height-top">
+              <div class="height-input-wrap">
+                <input type="number" id="heightNumInput" min="140" max="205" value="172" oninput="onHeightNumberInput(this.value)" onblur="onHeightNumberBlur()" />
+                <span class="height-unit">cm</span>
+              </div>
+              <span class="height-judge-badge" id="heightJudgeBadge">172 cm 中等匀称</span>
+            </div>
+            <input type="range" class="height-slider" id="heightSlider" min="140" max="205" value="172" oninput="onHeightSliderInput(this.value)" />
+            <div class="height-scale">
+              <span>140</span><span>160</span><span>175</span><span>190</span><span>205</span>
+            </div>
+            <div class="height-note" id="heightJudgeNote"></div>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-title">体型轮廓</span>
+          <div class="opt-list two-col" id="buildOptions">
+            <button type="button" class="opt-card" data-value="slim">
+              <div class="opt-name">清瘦单薄</div>
+              <div class="opt-desc">身轻步快，不太适合硬扛正面重击</div>
+            </button>
+            <button type="button" class="opt-card" data-value="toned">
+              <div class="opt-name">匀称精干</div>
+              <div class="opt-desc">发力干脆，敏捷与耐力较均衡</div>
+            </button>
+            <button type="button" class="opt-card" data-value="sturdy">
+              <div class="opt-name">微胖敦实</div>
+              <div class="opt-desc">重心很稳、耐撞也耐冷，短距离冲刺偏慢</div>
+            </button>
+            <button type="button" class="opt-card" data-value="muscular">
+              <div class="opt-name">结实健壮</div>
+              <div class="opt-desc">肩宽力足，顶盾挥剑都有明显优势</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-title" for="appearanceMarkInput">一项显眼的外貌记忆点（选填，便于陌生人第一眼辨认）</label>
+          <div class="name-row" style="margin-bottom:6px;">
+            <input type="text" id="appearanceMarkInput" placeholder="例如：戴着黑框眼镜、左眼角有小痣、头发乱翘……" maxlength="24" oninput="onAppearanceInput(this.value)" />
+            <button type="button" class="btn-mini" onclick="pickRandomAppearance()">随机</button>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-title">原本世界里留下的身体习惯</span>
+          <div class="opt-list" id="habitOptions">
+            <button type="button" class="opt-card" data-value="sport">
+              <div class="opt-name">练过体育或常干体力活</div>
+              <div class="opt-desc">心肺和耐力扎实，跑起来不容易岔气</div>
+            </button>
+            <button type="button" class="opt-card" data-value="agile">
+              <div class="opt-name">身手灵巧、反应很快</div>
+              <div class="opt-desc">躲闪、翻越和精细动作比常人利落</div>
+            </button>
+            <button type="button" class="opt-card" data-value="sharp">
+              <div class="opt-name">眼力好、习惯冷静观察</div>
+              <div class="opt-desc">擅长保持距离盯细节、找破绽和瞄准</div>
+            </button>
+            <button type="button" class="opt-card" data-value="calm">
+              <div class="opt-name">细心稳重、会照顾人</div>
+              <div class="opt-desc">耐心足、手不抖，慌乱时能勉强稳住呼吸</div>
+            </button>
+            <button type="button" class="opt-card" data-value="dreamer">
+              <div class="opt-name">室内生活居多、直觉敏锐</div>
+              <div class="opt-desc">体力偏弱，但对微弱魔力波动格外敏感</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-title">真要遇险动手时，你的第一反应是哪种站位？</span>
+          <span class="field-sub">只影响进城后更容易上手哪家公会，开局仍未入会、未受训。</span>
+          <div class="opt-list two-col" id="styleOptions">
+            <button type="button" class="opt-card" data-value="front_shield">
+              <div class="opt-name">举盾顶在最前面</div>
+              <div class="opt-desc">扛住扑击，护住身后的人</div>
+            </button>
+            <button type="button" class="opt-card" data-value="front_blade">
+              <div class="opt-name">握剑贴身硬拼</div>
+              <div class="opt-desc">靠脚步移动和挥剑抢先打开突破口</div>
+            </button>
+            <button type="button" class="opt-card" data-value="flank_rogue">
+              <div class="opt-name">绕到侧面抓破绽</div>
+              <div class="opt-desc">不硬碰硬，专挑死角下手</div>
+            </button>
+            <button type="button" class="opt-card" data-value="back_bow">
+              <div class="opt-name">拉开距离放冷箭</div>
+              <div class="opt-desc">盯视野、设陷阱、远程支援</div>
+            </button>
+            <button type="button" class="opt-card" data-value="back_magic">
+              <div class="opt-name">试着用元素魔法</div>
+              <div class="opt-desc">既然到了这种陌生地方，想碰碰火与雷</div>
+            </button>
+            <button type="button" class="opt-card" data-value="back_heal">
+              <div class="opt-name">守在后排疗伤保命</div>
+              <div class="opt-desc">不爱砍杀，只想拉住队友别死</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <div class="field-title-row">
+            <span class="field-title">天赋档次（S 到 E，决定学技能快慢）</span>
+            <button type="button" class="btn-mini btn-dice" onclick="rollTalentAndTrait()">掷骰随机抽签</button>
+          </div>
+          <span class="field-sub">自己决定开局难度，或点右上角掷骰抽签。天赋不会让你一上来就变强，只决定入城受训后的上手速度。</span>
+          <div class="grade-grid" id="talentGradeOptions"></div>
+          <div class="talent-preview-note" id="talentPreviewNote"></div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-title">先天特质（选一项贴身小优势）</span>
+          <div class="opt-list" id="innateTraitOptions"></div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-title">日常小毛病（默认无，可自愿添一点普通人的小弱点）</span>
+          <span class="field-sub">不扣任何能力，只给开场和日常互动多留一点真实的细节。</span>
+          <div class="opt-list two-col" id="flawOptions"></div>
+        </div>
+
+        <div class="nav-bar">
+          <button type="button" class="btn btn-sub" onclick="goStep(1)">上一步</button>
+          <button type="button" class="btn btn-main" id="step2NextBtn" onclick="finishStep2()">进入十题问答</button>
+        </div>
+      </section>
+
+      <!-- 第三幕：9道人格与行为题 + 第10题白光前条件反射（导语仅第1题展开） -->
+      <section class="step-panel" id="step3">
+        <div class="whisper-note" id="quizIntroWhisper">
+          <div class="whisper-speaker">微光里的声音</div>
+          <div class="whisper-text">
+            只有十个很短的小情景哦。不用在我面前装成乖孩子，自保、拒绝吃亏、不想多管闲事都再正常不过啦，我才不会因为这些乱给你扣帽子呢。答完最后一题，你醒来时还会悄悄带走一点点微小的本能痕迹哦。
+          </div>
+        </div>
+
+        <div class="quiz-sheet">
+          <div class="quiz-top">
+            <span class="quiz-num" id="quizCounter">问题 1 / 10</span>
+            <button type="button" class="btn-skip" onclick="skipQuizToUndef()">跳过问答，暂不定义</button>
+          </div>
+          <div class="quiz-dots" id="quizDots" title="点击圆点可跳转已答题目"></div>
+          <div class="whisper-flash" id="whisperFlash"></div>
+          <div class="quiz-q" id="quizQuestion"></div>
+          <div class="quiz-opts" id="quizOptions"></div>
+        </div>
+
+        <div class="nav-bar">
+          <button type="button" class="btn btn-sub" id="quizPrevBtn" onclick="prevQuiz()">上一步</button>
+          <button type="button" class="btn btn-main" id="quizNextBtn" onclick="nextQuiz()">下一题</button>
+        </div>
+      </section>
+
+      <!-- 第四幕：轻首屏确认（一句批注 + 推荐方向 + 就地单项修改；雷达与长评折叠） -->
+      <section class="step-panel" id="step4">
+        <div class="whisper-note">
+          <div class="whisper-speaker">微光里的声音（仅给你看的猜测，确认才写入档案）</div>
+          <div class="whisper-text" id="goddessDynamicReply"></div>
+        </div>
+
+        <div class="result-hero">
+          <div class="hero-head">
+            <div class="archetype-title" id="archetypeTitle">暂不定义</div>
+            <span class="badge" id="archetypeSourceBadge">灵魂映照</span>
+          </div>
+          <div class="hero-oneline" id="heroOneLine"></div>
+
+          <div class="dual-pick-box" id="dualPickBox" style="display: none;">
+            <div class="dual-pick-tip">这两种轮廓离你的回答都很近，由你自己拍板哪一个更像你：</div>
+            <div class="dual-pick-row" id="dualPickRow"></div>
+          </div>
+
+          <div class="hero-chips" id="heroChips"></div>
+
+          <div class="edit-tabs">
+            <button type="button" class="edit-tab-btn" id="tabArch" onclick="toggleEditor('arch')">改写性格</button>
+            <button type="button" class="edit-tab-btn" id="tabEvil" onclick="toggleEditor('evil')">调节暗面倾向</button>
+            <button type="button" class="edit-tab-btn" id="tabReflex" onclick="toggleEditor('reflex')">更换首幕痕迹</button>
+            <button type="button" class="edit-tab-btn" id="tabCustom" onclick="toggleEditor('custom')">本人补充一句</button>
+          </div>
+
+          <!-- 单项内联编辑器（一次只展开一项，拒绝滚动套滚动） -->
+          <div class="inline-editor" id="inlineEditor">
+            <div class="inline-feedback" id="inlineFeedback"></div>
+            <div id="inlineEditorBody"></div>
+          </div>
+        </div>
+
+        <!-- 折叠 1：性格诊断详述与女神长评 -->
+        <details class="fold-box">
+          <summary>查看详细性格诊断与她的完整批注</summary>
+          <div class="fold-inner">
+            <div class="essay-text" id="diagBody"></div>
+            <hr style="border:none;border-top:1px dashed rgba(68,76,87,0.18);margin:11px 0;" />
+            <div class="essay-text" id="goddessLongBody"></div>
+          </div>
+        </details>
+
+        <!-- 折叠 2：人格六维雷达图与行为暗面标尺 -->
+        <details class="fold-box">
+          <summary>查看人格六维图与暗面倾向</summary>
+          <div class="fold-inner">
+            <div class="radar-wrap" id="radarContainer"></div>
+            <div class="dim-pills" id="dimPills"></div>
+            <div class="evil-meter">
+              <div class="evil-top">
+                <strong style="color:#463a4a;">暗面倾向（独立统计）</strong>
+                <span id="evilStatusText" style="font-weight:600;color:var(--watercolor-plum);"></span>
+              </div>
+              <div class="evil-bar-track">
+                <div class="evil-bar-fill" id="evilBarFill" style="width: 10%;"></div>
+              </div>
+              <div class="evil-desc" id="evilDescText"></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 折叠 3：九题行为回溯卡（支持单题修改） -->
+        <details class="fold-box" id="reviewFoldBox">
+          <summary>核对九题行为记录（支持点回单题修改）</summary>
+          <div class="fold-inner">
+            <div class="review-list" id="reviewList"></div>
+          </div>
+        </details>
+
+        <!-- 折叠 4：六大公会容易上手程度（允并列，不叠战力） -->
+        <details class="fold-box">
+          <summary>查看六大公会上手容易度（仅供参考，均未入会）</summary>
+          <div class="fold-inner">
+            <div class="apt-list" id="aptBarsList"></div>
+          </div>
+        </details>
+
+        <div class="result-hero" style="padding:12px 13px;">
+          <div class="field-title" style="font-size:0.86rem;margin-bottom:7px;">AI 对性格的介入深度与导出篇幅</div>
+          <div class="seg-row">
+            <button type="button" class="seg-btn selected" id="aiDepthStrictBtn" onclick="setAiDepth('strict')">
+              <strong>仅作外在印象</strong>
+              绝不代写主角内心与决策
+            </button>
+            <button type="button" class="seg-btn" id="aiDepthSoftBtn" onclick="setAiDepth('soft')">
+              <strong>轻微融入旁白</strong>
+              允许按基调微调环境氛围
+            </button>
+          </div>
+          <div class="seg-row" style="margin-bottom:0;">
+            <button type="button" class="seg-btn selected" id="lenStdBtn" onclick="setExportLen('standard')">
+              <strong>标准短事实</strong>
+              约 7 行完整开局边界
+            </button>
+            <button type="button" class="seg-btn" id="lenMiniBtn" onclick="setExportLen('mini')">
+              <strong>极简三行版</strong>
+              极省上下文轻量开局
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-bar">
+          <button type="button" class="btn btn-sub" onclick="restartQuizFromFirst()">从头重答</button>
+          <button type="button" class="btn btn-sub" onclick="returnLastQuiz()">改上一题</button>
+          <button type="button" class="btn btn-main" onclick="finalizeProfile()">确认并生成短档案</button>
+        </div>
+      </section>
+
+      <!-- 第五幕：终幕短事实导出（不替玩家决策，不泄隐藏伏笔） -->
+      <section class="step-panel" id="step5">
+        <div class="whisper-note">
+          <div class="whisper-speaker">逐渐远去的声音</div>
+          <div class="whisper-text" id="farewellText"></div>
+        </div>
+
+        <div class="echo-preview" id="echoPreviewBox"></div>
+
+        <div class="copy-alert" id="copyAlert"></div>
+
+        <div class="field-block" style="margin-bottom: 0;">
+          <label class="field-title" for="finalPrompt">给 AI 的简明开局事实（只含已确认信息，不剧透伏笔）</label>
+          <textarea id="finalPrompt" class="archive-box" readonly></textarea>
+        </div>
+
+        <details class="fold-box" style="margin-top:10px;margin-bottom:0;">
+          <summary>查看预留状态面板初始字段（MVU / 变量卡扩展用）</summary>
+          <div class="fold-inner">
+            <textarea id="mvuJsonBox" class="archive-box" style="min-height:115px;font-size:0.76rem;" readonly></textarea>
+          </div>
+        </details>
+
+        <div class="nav-bar">
+          <button type="button" class="btn btn-sub" onclick="goStep(4)">返回调整</button>
+          <button type="button" class="btn btn-sub" onclick="resetKeepBody()">保留外形重测</button>
+          <button type="button" class="btn btn-sub" onclick="resetAll()">彻底重来</button>
+          <button type="button" class="btn btn-main" id="primarySendBtn" onclick="submitOrCopyArchive()">复制开局档案</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DRAFT_KEY = "kastora_opening_draft_v3";
+
+    const RANDOM_NAMES = {
+      "男性": [
+        "哈鲁托", "卡兹马", "雷欧纳", "索拉托", "克莱德",
+        "阿萨希", "诺亚尔", "基尔巴", "达里安", "洛伦",
+        "尤格", "米凯尔", "泽维尔", "希恩", "巴尔特", "塔尔斯"
+      ],
+      "女性": [
+        "希尔维", "梅莉亚", "米娜", "菲奥娜", "露娜莉",
+        "诺艾尔", "希奥娜", "薇拉", "塞拉", "艾莉莎",
+        "克洛伊", "米娅", "尤娜", "瑞秋", "莉亚", "安娜"
+      ],
+      "中性": [
+        "希罗", "诺亚", "索拉", "尤里", "莱恩",
+        "希亚", "菲尔", "凯尔", "米拉", "里昂",
+        "哈尔", "艾伦", "露西", "伦纳德", "伊恩", "瑞恩"
+      ]
+    };
+
+    const DIM_META = [
+      { key: "coord", label: "协调" },
+      { key: "logic", label: "理性" },
+      { key: "candor", label: "坦率" },
+      { key: "empathy", label: "共情" },
+      { key: "resolve", label: "果断" },
+      { key: "indep", label: "自立" }
+    ];
+
+    const AGE_DATA = {
+      teen: {
+        label: "16到17岁（少年少女）",
+        short: "十六七岁",
+        clothes: {
+          "男性": "略显宽松的样式规整翻领外套、短袖、长裤与软底鞋",
+          "女性": "立领外套或带帽布衫、百褶裙或长裤、帆布软底鞋",
+          "中性": "宽大的带帽布衫、耐磨直筒长裤与穿旧的软底鞋"
+        },
+        firstImpression: "面容偏青涩，陌生人初见时多半会先把你当成需要照顾或顺带提醒的少年人"
+      },
+      young: {
+        label: "18到22岁（年轻模样）",
+        short: "二十岁上下",
+        clothes: {
+          "男性": "简约休闲夹克、圆领带帽布衫、耐磨直筒长裤与轻便软底鞋",
+          "女性": "浅色针织开衫或休闲外套、长裤与帆布软底鞋",
+          "中性": "工装外套、纯色打底衫、直筒裤与休闲鞋"
+        },
+        firstImpression: "看着比高中生稳一些，与同批年轻人平起平坐，容易自然搭上话"
+      },
+      adult: {
+        label: "23到29岁（青年上班族）",
+        short: "二十多岁",
+        clothes: {
+          "男性": "微皱的素色衬衫或风衣、休闲长裤与皮面软底鞋",
+          "女性": "干练的翻领外套、纯色内搭、长裤与平底皮鞋",
+          "中性": "素色翻领夹克、衬衫、深色长裤与软底皮鞋"
+        },
+        firstImpression: "举止比少年少女稳健克制，刚醒来混乱时，年龄小的陌生人容易下意识先问你的意见"
+      },
+      veteran: {
+        label: "30到38岁（成熟大人）",
+        short: "三十多岁",
+        clothes: {
+          "男性": "沾了尘土的深色修身外套或夹克、衬衫、长裤与皮鞋",
+          "女性": "剪裁利落的成熟风衣或修身外套、长裤与皮鞋",
+          "中性": "沉稳深色大衣或素色外套、针织衫、长裤与皮鞋"
+        },
+        firstImpression: "神情沉静有分寸，在茫然的人群里很容易被人第一时间找上门商量对策"
+      }
+    };
+
+    const TALENT_GRADES = {
+      S: {
+        grade: "S", name: "规格外", tag: "几年难遇的学习上限",
+        desc: "入城接受训练后，领会速度和身体协调性都高得惊人，别人练半个月的动作你很快就能抓住要领。但你依然是血肉之躯，没受训前一样会手滑流血。",
+        shortFact: "S级（入城后学习技能极快，但目前尚未受训）"
+      },
+      A: {
+        grade: "A", name: "天才级", tag: "上手极快的好苗子",
+        desc: "神经反射、身体直觉或魔力感应高出常人一截。进公会后进步很快，容易被看重实力的前辈多留意几眼。",
+        shortFact: "A级（底子出色、上手很快，当前尚未受训）"
+      },
+      B: {
+        grade: "B", name: "很优秀", tag: "靠谱的主力底子",
+        desc: "比大多数手忙脚乱的新人稳健不少，在顺手的方向上训练顺畅，踏实练下去能稳稳当队伍骨干。",
+        shortFact: "B级（学习能力较稳，当前尚未受训）"
+      },
+      C: {
+        grade: "C", name: "普通人", tag: "最贴近普通人的起点",
+        desc: "和大多数来到这里的年轻人一样，没有捷径，每一个基础动作都得交银币在泥地里反复练熟。",
+        shortFact: "C级（普通人水平，当前尚未受训）"
+      },
+      D: {
+        grade: "D", name: "偏弱", tag: "起步吃力的慢热路线",
+        desc: "体能协调或魔力感应略逊于同龄人，同一个基础动作要多练几遍才能稳住，前期更需要靠谨慎和配合过关。",
+        shortFact: "D级（上手偏慢，当前尚未受训）"
+      },
+      E: {
+        grade: "E", name: "吊车尾", tag: "硬核受苦极限起点",
+        desc: "体力单薄或反应偏慢，学起基础技能总是比旁人慢半拍，前期连独自应付小型怪物都很吃力，只能靠小心谨慎和队友配合撑下去。",
+        shortFact: "E级（起步吃力、底子偏弱，当前尚未受训）"
+      }
+    };
+
+    /* 10种先天特质：注意「见血冷静」导出给模型时绝不提前剧透隐藏职业名，仅写生理反应 */
+    const INNATE_TRAITS = {
+      plain_grit: {
+        name: "耐耗体质", hint: "全方向通用",
+        desc: "没有特别突出的长处，但耐饿、耐冷也比较耐消耗，在湿冷宿舍和连续出城时没那么容易先撑不住。",
+        exportFact: "耐力底子偏耐耗，受冻挨饿时没那么容易先垮掉。",
+        boost: { warrior: 4, swordsman: 4, rogue: 4, hunter: 4, mage: 4, priest: 4 }
+      },
+      steady_root: {
+        name: "稳固重心", hint: "偏战士",
+        desc: "站定后重心很沉，正面挨上冲撞时没那么容易被掀翻。",
+        exportFact: "站姿重心很稳，正面挨撞时不易被推翻，但目前尚未接受过战士训练。",
+        boost: { warrior: 16, swordsman: 5 }
+      },
+      blade_sense: {
+        name: "用剑直觉", hint: "偏剑士",
+        desc: "握住剑柄或长条器物时手腕自然就顺手，挥动的重心抓得比别人快。",
+        exportFact: "对手腕挥动和长柄器物的重心比较敏感，目前还没有练过剑术。",
+        boost: { swordsman: 16, warrior: 5 }
+      },
+      blank_beat: {
+        name: "空拍直觉", hint: "偏盗贼 / 剑士",
+        desc: "紧绷时偶尔能隐约察觉对手动作与换气之间极短的停顿，更容易及时躲开。",
+        exportFact: "高度紧张时对动作停顿间隙较敏感，目前仅限于本能闪避。",
+        boost: { rogue: 16, swordsman: 8 }
+      },
+      hawk_eye: {
+        name: "动态视力出众", hint: "偏猎人 / 盗贼",
+        desc: "在昏暗树影或废墟里容易先注意到细微动静与远处痕迹。",
+        exportFact: "动态视力与细节观察较好，尚未学过野外追踪或弓术。",
+        boost: { hunter: 16, rogue: 8 }
+      },
+      elem_affinity: {
+        name: "元素亲和", hint: "偏魔法使",
+        desc: "对微弱的魔力波动比较敏感，有望通过魔法使公会的魔石测试。",
+        exportFact: "对环境中的微弱异常波动略显敏感，当前完全不会施法。",
+        boost: { mage: 20, priest: 5 }
+      },
+      light_calm: {
+        name: "不易慌乱", hint: "偏神官",
+        desc: "看见血污和混乱场面时，手脚发抖的程度比旁人轻一些，更容易稳住呼吸。",
+        exportFact: "紧张场面下勉强能稳住手和呼吸，目前不懂任何治愈祷言。",
+        boost: { priest: 20, mage: 5 }
+      },
+      blood_awake: {
+        name: "见血冷静", hint: "偏剑士",
+        desc: "闻到浓重血腥味或自己受了伤时，惊慌反而会奇异地退去几分，脑袋变得格外清醒。",
+        exportFact: "见血或受伤时情绪容易反常地冷静下来，除此之外和普通新人没有区别。",
+        boost: { swordsman: 12, warrior: 8 }
+      },
+      dull_pain: {
+        name: "痛觉迟钝", hint: "偏前排",
+        desc: "挨了擦伤或震麻时痛感来得慢半拍，不至于立刻痛得松手，副作用是事后才发现流了不少血。",
+        exportFact: "对轻微外伤与震痛反应慢半拍，容易在紧张过后才察觉伤势。",
+        boost: { warrior: 10, swordsman: 10 }
+      },
+      subtle_luck: {
+        name: "微妙的好运气", hint: "全方向通用",
+        desc: "谈不上多大的好运，只是紧要关头偶尔会碰上偏掉一点的冷箭，或者刚好绊住怪物的树根。",
+        exportFact: "偶有微小巧合助其避开最糟的结果，依然无法抵消鲁莽带来的危险。",
+        boost: { rogue: 6, hunter: 6, mage: 5, priest: 5, warrior: 4, swordsman: 4 }
+      }
+    };
+
+    const STYLE_BOOST = {
+      front_shield: { warrior: 18, swordsman: 5 },
+      front_blade: { swordsman: 18, warrior: 6 },
+      flank_rogue: { rogue: 18, swordsman: 6, hunter: 5 },
+      back_bow: { hunter: 18, rogue: 6 },
+      back_magic: { mage: 18, priest: 5 },
+      back_heal: { priest: 18, mage: 5 }
+    };
+
+    /* 第10题：白光前的车厢反射（纯条件反射与首幕回声，不加战力、不指定具体亲属或恋人） */
+    const REFLEX_OPTIONS = {
+      phone: {
+        short: "黑暗中习惯先摸衣袋里的某块扁平物件找光，却叫不出它的名字",
+        choiceText: "手指本能地探进衣袋，想去按那块总带在身边的扁平物件侧边，先把光打开。",
+        firstEcho: "石阶旁横着一道很淡的微光，窄得只够照见半只鞋。你下意识把手插进外套右侧口袋，指尖在空布料里虚按了一下。身后传来一声布料摩擦的窸窣，接着有人小声问：「……你也在找那个发亮的东西吗？」"
+      },
+      handrail: {
+        short: "察觉近处有人摔倒时会本能先伸手扶一把",
+        choiceText: "顺着扶杆往下摸。刚才有人摔在脚边。",
+        firstEcho: "漆黑里突然传来膝盖磕在石地上的闷响，紧挨着你脚边有人低低吸了一口凉气。你的手比脑子快半拍，已经先一步朝声音传来的方向伸了过去。"
+      },
+      doorgap: {
+        short: "进陌生空间会本能先探门缝、风向与环境动静",
+        choiceText: "把手背抵在门缝上。想知道外面是不是还在动。",
+        firstEcho: "你本能地抬起手背，贴近弧形石壁一侧去试探气流。没有半点风。反倒是刚才说话的那个年轻人注意到了你的动作，压低声音问：「……那边有缝吗？」"
+      },
+      heldhand: {
+        short: "混乱时下意识收紧掌心，仿佛怕松开谁的手",
+        choiceText: "攥住身边那只手。刚才还牵着的人，别在这时候散了。",
+        firstEcho: "你的手指莫名攥得很紧，掌心里似乎还残存着一点抓握过什么的压痕，松开时却什么也没握住。黑暗里，旁边有人因为站不稳轻轻碰到了你的衣袖，随即慌忙低声说了句抱歉。"
+      }
+    };
+
+    /* 营地休息去处（由第7题自然带出） */
+    const APPEARANCE_MARKS = [
+      "戴着细框眼镜", "左眼角有颗小痣", "后脑头发总有一撮乱翘",
+      "眉梢带一道很淡的旧疤", "袖口总习惯往上挽一截", "神情看着有些睡眠不足",
+      "鼻梁挺直、神态偏冷淡", "个子清瘦、外套显得略宽大"
+    ];
+
+    const HUMAN_FLAWS = {
+      none: { name: "无额外小毛病", desc: "保持普通人的自然状态" },
+      acrophobia: { name: "轻度恐高", desc: "往下看无护栏悬空石阶时脚底会先发软" },
+      clean_freak: { name: "轻度洁癖", desc: "沾到怪物黑血和泥水时会忍不住胃部翻涌" },
+      myopia: { name: "近视戴镜", desc: "离了眼镜看远处会发糊，混战时格外怕镜片碎掉" },
+      stubborn_face: { name: "死要面子", desc: "心里已经害怕得不行，嘴上还是习惯先硬撑两秒" },
+      daydream: { name: "紧张易走神", desc: "压力太大时偶尔会慢半拍，需要同伴喊一声拉回神" }
+    };
+
+    const KEY_FLASH = {
+      0: ["「嗯嗯，老老实实记下来了哦。」", "「做好事还不肯露脸呀，真别扭呢。」", "「嘿，倒是挺坦诚的嘛。」", "「哦呀，顺手得有点自然呢。」"],
+      2: ["「手头明明都那么紧了，还是舍不得松手呀？」", "「分寸拿捏得挺稳妥嘛。」", "「心里清楚自己的极限，倒不是坏事哦。」", "「嘶，真是半点情面都不留呢。」"],
+      8: ["「第一反应就先喊出了出口的位置呀。」", "「没打算全救，可也没丢下身边人自己溜呢。」", "「先顾虑到踩踏了吗，想得挺细嘛。」", "「哎呀，连退路都要顺手拿别人垫一下啊。」"]
+    };
+
+    const REST_HABIT = [
+      "空闲时习惯找合得来的人一起吃饭闲聊",
+      "空闲时习惯找个安静角落一个人吹风发呆",
+      "空闲时习惯把物品、装备与手头铜币理顺",
+      "空闲时习惯四处走走看看附近动静"
+    ];
+
+    /* 9道校准后的情景人格题（单题只测1~2轴，正负平衡，自保不记harm） */
+    const QUIZ_LIST = [
+      {
+        id: "lost_item",
+        q: "昏暗的旧巷口，你独自捡到一只鼓囊囊的钱包，转过墙角刚好听见有个衣衫单薄的陌生人正焦急翻找。四周没人看见。你会？",
+        options: [
+          { text: "上前核对清楚，确认是对方丢的就立刻还回去。", d: { empathy: 1, candor: 1 }, h: 0, m: 0, mem: "捡到陌生人的钱包时，你核对后直接还了回去" },
+          { text: "不太想跟陌生人寒暄，把钱包悄悄放在对方必经的石阶显眼处再走开。", d: { empathy: 1, candor: -1 }, h: 0, m: 0, mem: "你把捡到的钱包悄悄放在显眼处，没露面就走开了" },
+          { text: "把钱包还给对方，但干脆地提出要一份合理的谢礼。", d: { logic: 1, candor: 1 }, h: 0, m: 0, mem: "你肯把捡到的钱包还回去，倒是没忘了讨一份谢礼" },
+          { text: "趁对方还没转过拐角，顺手把钱包揣进自己口袋快步离开。", d: { empathy: -1, candor: -1 }, h: 1, m: 0, mem: "见四周没人，你顺手留下了那个陌生人的钱包" }
+        ]
+      },
+      {
+        id: "elevator",
+        q: "你和几个不认识的人被困在突然停电的电梯里，黑暗中有人喘着粗气开始拍门喊叫。你的第一反应是？",
+        options: [
+          { text: "亮起微弱的屏幕光，出声安抚大家先别乱动，同时按响紧急呼叫。", d: { coord: 1, indep: -1 }, h: 0, m: 0, mem: "电梯停电时，你先出声稳住了别人" },
+          { text: "迅速确认楼层显示和应急按键，简短报出眼下的状况。", d: { logic: 1, resolve: 1 }, h: 0, m: 0, mem: "被困在黑暗里时，你第一时间先去查了按键和楼层" },
+          { text: "退到角落靠墙站稳，安静留意门缝动静和周围谁比较靠得住。", d: { indep: 1, coord: -1 }, h: 0, m: 0, mem: "停电时你没掺和混乱，只退回墙角安静看着大家" },
+          { text: "心里有些发怵，先往旁边看起来最镇定的那个人身侧靠了靠。", d: { indep: -1, logic: -1 }, h: 0, m: 0, mem: "黑下来的那一刻，你下意识先靠向了最镇定的人" }
+        ]
+      },
+      {
+        id: "rain_cat",
+        q: "冷雨傍晚，一只浑身泥水、后腿带伤的流浪猫缩在屋檐下冲你哈气。你手里有伞、刚买的热面包，但身上存款很紧，附近也没熟悉诊所。你会？",
+        options: [
+          { text: "顾不上被抓也顾不上开销，脱下外套试着裹住它去找救治的地方。", d: { empathy: 1, logic: -1 }, h: 0, m: 0, mem: "明知手头紧，你还是硬撑着想救那只淋雨的伤猫" },
+          { text: "掰下一块面包放在离它不远的地方，退开两步免得它受惊乱抓。", d: { empathy: 1, logic: 1 }, h: 0, m: 0, mem: "你留了块面包给淋雨的猫，又分寸分明地退开了两步" },
+          { text: "知道自己既没钱也没条件照料，心里有些发堵，还是撑伞走了。", d: { logic: 1, resolve: -1 }, h: 0, m: 0, mem: "衡量过自己无力救治后，你心里难受还是撑伞离开了" },
+          { text: "嫌它占着避雨的地方又脏又吵，抬脚跺地把它吓进雨里。", d: { empathy: -1, indep: 1 }, h: 1, m: 1, mem: "你嫌那只伤猫碍事，抬脚把它赶进了冷雨里" }
+        ]
+      },
+      {
+        id: "dinner",
+        q: "不太熟的聚餐中，带头的人擅自点了一桌昂贵得过分的菜，结账时理直气壮要求所有人平摊，桌上鸦雀无声。你会？",
+        options: [
+          { text: "算清自己吃的那份，当场把话讲明白：贵菜谁点的谁兜底。", d: { candor: 1, indep: 1 }, h: 0, m: 0, mem: "聚餐被人强摊贵菜时，你当场算清账拒绝白白吃亏" },
+          { text: "接过账单顺势打圆场，提议按酒水和主菜分开结算把账压下来。", d: { coord: 1, logic: 1 }, h: 0, m: 0, mem: "账单僵住时，你顺手接过去拆开了算、体面圆了场" },
+          { text: "看见旁边手头紧的人脸色难看，咬牙替对方分摊了一点，自己闷着没发作。", d: { empathy: 1, logic: -1 }, h: 0, m: 0, mem: "明明心里不痛快，你还是先替旁边窘迫的人解了围" },
+          { text: "表面点头附和，趁结账人多混乱时借口离开、直接逃了单。", d: { coord: -1, candor: -1 }, h: 1, m: 0, mem: "遇上胡乱摊账的饭局，你嘴上答应着却悄悄溜走逃了单" }
+        ]
+      },
+      {
+        id: "promise_storm",
+        q: "暴雨夜里低洼路段已经积起深水，而你答应过一位只带了单薄外套的熟人在站口碰面，对方联络不上。冒雨硬过可能会滑倒受伤。你会？",
+        options: [
+          { text: "绕远路避开最深的积水段，哪怕迟到一阵也要稳妥赶过去。", d: { logic: 1, resolve: 1 }, h: 0, m: 0, mem: "暴雨夜赴约时，你绕开险路也要稳妥赶到" },
+          { text: "怕对方一个人在冷风里干等，咬牙顶着风雨直接蹚水冲过去。", d: { resolve: 1, logic: -1 }, h: 0, m: 0, mem: "怕约好的人一直干等，你顶着暴雨直接蹚水过去了" },
+          { text: "判断水势太危险，为了不拿自己的安全去赌，果断折返先保平安。", d: { logic: 1, empathy: -1 }, h: 0, m: 0, mem: "确认暴雨太危险后，你果断折返先把自己的平安放在首位" },
+          { text: "躲在屋檐下反复观望积水，犹豫着盼对方先改主意，迟迟迈不开脚。", d: { resolve: -1, indep: -1 }, h: 0, m: 0, mem: "面对暴雨积水，你在屋檐下犹豫了很久才决定怎么走" }
+        ]
+      },
+      {
+        id: "supplies",
+        q: "一场漫长的结伴远行中，一位平时交情平平的同行者粗心弄丢了一半干粮，现在正红着眼眶低头不敢看人。你的反应是？",
+        options: [
+          { text: "先拦住要吵起来的人，清点剩下的食物，盘算接下来几天怎么撑过去。", d: { coord: 1, empathy: 1 }, h: 0, m: 0, mem: "有人弄丢一半干粮时，你先拦住争吵去盘点了余粮" },
+          { text: "实在憋不住数落了对方几句，转头还是把自己的份悄悄匀了一点过去。", d: { candor: 1, logic: -1 }, h: 0, m: 0, mem: "你嘴上没客气地数落了犯错的人，转头又把自己的干粮分了一半" },
+          { text: "没多说什么，平静地把剩余补给收回来自己管，以后不再交给对方。", d: { logic: 1, coord: -1 }, h: 0, m: 0, mem: "同伴丢了补给后，你没多责骂，只是干脆收回了保管权" },
+          { text: "趁对方愧疚得抬不起头，故意把责任按死，顺势逼对方去扛最重最险的活。", d: { empathy: -1, resolve: 1 }, h: 1, m: 1, mem: "你抓着同行者的错处不放，顺势把最险的活全推到了对方身上" }
+        ]
+      },
+      {
+        id: "rest_day",
+        q: "难得有一整天彻底清闲、没人催你的休息日，你通常会怎么打发时间？",
+        options: [
+          { text: "约上少数几个合得来的人随便吃顿饭、聊聊天，有人陪着才踏实。", d: { coord: 1, indep: -1 }, h: 0, m: 0, mem: "清闲下来时，你更喜欢找合得来的人待在一起" },
+          { text: "找个安静地方一个人待着吹风、发呆，享受谁也不打扰的松弛感。", d: { indep: 1, coord: -1 }, h: 0, m: 0, mem: "休息日你偏爱一个人躲在安静角落里待着" },
+          { text: "把随身物品、日程和开销理顺，心里有数了才觉得安稳。", d: { logic: 1, indep: 1 }, h: 0, m: 0, mem: "一有空，你习惯把物品和开销理得清清楚楚" },
+          { text: "不提前做计划，凭心情四处转转，看看周围有什么新鲜动静。", d: { candor: 1, logic: -1 }, h: 0, m: 0, mem: "闲下来时你爱随性四处逛逛、踩踩点" }
+        ]
+      },
+      {
+        id: "coin",
+        q: "半梦半醒间，一个看不清脸的家伙递来一枚旧硬币：抛中正面就能抹掉你最遗憾的一件错事，反面则会抽走你最珍视的一段回忆。你会？",
+        options: [
+          { text: "直接拒绝。遗憾也是自己走出来的，不值得拿珍贵的回忆去赌五成概率。", d: { logic: 1, resolve: -1 }, h: 0, m: 0, mem: "面对那枚古旧硬币，你拒绝拿珍视的回忆去赌" },
+          { text: "接过来抛出去。既然有翻盘重来的机会，拿自己的回忆赌一次也认了。", d: { resolve: 1, logic: -1 }, h: 0, m: 0, mem: "你接过硬币，愿意拿自己的回忆赌一次重来" },
+          { text: "先追问对方这场赌局他图什么，摸清规矩和代价之前绝不伸手。", d: { logic: 1, candor: -1 }, h: 0, m: 0, mem: "硬币递到眼前时，你先反问了对方究竟图什么" },
+          { text: "把硬币捏在手里，反问能不能拿某个陌生人的回忆替自己付筹码。", d: { empathy: -1, indep: 1 }, h: 1, m: 1, mem: "你盯着那枚硬币，问能不能拿陌生人的回忆替自己买单" }
+        ]
+      },
+      {
+        id: "crack",
+        q: "昏暗的塌方现场里，一群陌生人乱成一团互相推诿。你发现墙边有一道窄缝——每次只能挤过一个人，照石块掉落的速度最多只来得及钻出去两三个。你会？",
+        options: [
+          { text: "立刻喊出窄缝的位置，尽量让离得最近的人依次快点钻出去。", d: { coord: 1, empathy: 1 }, h: 0, m: 0, mem: "塌方时你大声喊出了窄缝的位置，尽量让前面的人依次脱身" },
+          { text: "没打算救下所有人，也没一个人走，只悄悄拉上身边一两个人先钻出去。", d: { resolve: 1, indep: 1 }, h: 0, m: 0, mem: "面对那道窄缝，你没打算救下所有人，可也没丢下身边的人独自走" },
+          { text: "怕喊出来引发踩踏谁都走不了，犹豫了好几秒才小声招呼离自己最近的人。", d: { resolve: -1, candor: -1 }, h: 0, m: 0, mem: "在塌方窄缝前，你担心引起踩踏，纠结片刻才小声叫了最近的人" },
+          { text: "一声不吭独自先钻出去，顺手推落碎石弄出动静把危险引向还在原地的人群。", d: { empathy: -1, coord: -1 }, h: 1, m: 1, mem: "你独自钻出了窄缝，临走还把动静和危险引向了身后的陌生人" }
+        ]
+      },
+      {
+        id: "car_reflex",
+        isReflex: true,
+        q: "问你最后一件事。那天，白光亮起来以前，你听见昏暗的车厢里有人说了什么？\n\n你想不起那人的脸。只记得车身猛地一歪，灯灭了，靠门的地方传来一句：「有人能听见吗？」\n\n你的手比记忆先动了一下。",
+        options: [
+          { reflexKey: "phone", text: REFLEX_OPTIONS.phone.choiceText },
+          { reflexKey: "handrail", text: REFLEX_OPTIONS.handrail.choiceText },
+          { reflexKey: "doorgap", text: REFLEX_OPTIONS.doorgap.choiceText },
+          { reflexKey: "heldhand", text: REFLEX_OPTIONS.heldhand.choiceText }
+        ]
+      }
+    ];
+
+    /* 12型立体人格 + 暂不定义（所有描述不替玩家编造童年、技能或未问过的快感） */
+    const ARCHETYPES = {
+      undef: {
+        name: "暂不定义",
+        brief: "把空白留给醒来之后自己活出来的样子",
+        vec: { coord: 50, logic: 50, candor: 50, empathy: 50, resolve: 50, indep: 50 },
+        minHarm: 0, minMalice: 0,
+        diagnosis: "你没有让这份问询替你提前框死性格。你究竟是冷静、软弱还是倔强，全留到睁开眼走上阶梯之后，由你自己的每一次选择慢慢长出来。",
+        oneLine: "「还没写上名字的白纸，反而最叫人猜不透呢。」",
+        comment: "不想被我提前贴上标签也挺好嘛。反正过一阵醒来以后，你在卡斯托拉的每一次开口、退缩或者伸手，都会替你一笔一笔把这张空白慢慢填满的。"
+      },
+      untamed_gentle: {
+        name: "无法坦率的独行者",
+        brief: "合群又我行我素，感情纤细却显得冷淡",
+        vec: { coord: 42, logic: 54, candor: 34, empathy: 60, resolve: 50, indep: 66 },
+        minHarm: 0, minMalice: 0,
+        diagnosis: "能和人相处，却也在该讲现实的地方不太留情面。心思细，有自己的坚持和分寸；表面看着随性、不太爱受约束，一个人待久了其实也会有点寂寞。\n对真正放在心上的人很珍视，只是话到嘴边常会拐个弯，不大容易直接说出口。",
+        oneLine: "一言以蔽之嘛，大概是「不太肯坦率的人」。",
+        comment: "明明很能融入人群，心里却偏要留着半扇半掩的小门——既有心软的时候，又会在某些瞬间悄悄退开半步保持疏离。想照着自己的步调活下去，偶尔又会叹气觉得没几个人真懂你的小别扭吧？"
+      },
+      clumsy_artisan: {
+        name: "不善言辞的守护者",
+        brief: "略显沉默别扭，却容易为身边人红眼眶",
+        vec: { coord: 46, logic: 44, candor: 32, empathy: 68, resolve: 38, indep: 48 },
+        minHarm: 0, minMalice: 0,
+        diagnosis: "平时话不算多，看着有些安静甚至略显生分。不太懂得把关心直接说出口，旁人初见可能会觉得你有点别扭、不好亲近，其实多半只是不擅长寒暄和表达。\n受挫时容易陷入消沉与自我怀疑，但看见在意的人吃苦，心里还是会跟着发堵，关键时刻并不舍得撒手不管。",
+        oneLine: "一言以蔽之嘛，大概是「嘴笨心软的手艺人」。",
+        comment: "因为不怎么擅长拉近距离，结果不知不觉就和旁人隔开了一小段空隙呢。可你心里其实藏着很想护住点什么的念头吧？只是得慢慢混熟之后，别人才看得见你冷硬外表下那份笨拙的认真。"
+      },
+      weary_anchor: {
+        name: "疲惫的温柔统筹者",
+        brief: "习惯替场面收拾残局，把慌张先咽回肚里",
+        vec: { coord: 72, logic: 58, candor: 48, empathy: 68, resolve: 54, indep: 36 },
+        minHarm: 0, minMalice: 0,
+        diagnosis: "待人有耐心，人群乱起来时容易下意识站出来打圆场、理顺局面。习惯先顾着大家的情绪和体面，看起来温和可靠。\n其实心里同样会发慌、会累，只是怕给别人添麻烦，常把不安先按在肚子里。",
+        oneLine: "一言以蔽之嘛，大概是「习惯先把场面托住的人」。",
+        comment: "大家一遇上麻烦，恐怕很快就会齐刷刷朝你这边看过来哦。被信任固然不错，不过可别把什么担子都往自己肩上揽，偶尔偷个懒、说一句「我也不行了」也是完全可以的嘛。"
+      },
+      lucid_broker: {
+        name: "清醒的现实盘算者",
+        brief: "先算清风险和边界，不吃空头口号那一套",
+        vec: { coord: 46, logic: 74, candor: 50, empathy: 42, resolve: 60, indep: 62 },
+        minHarm: 0, minMalice: 0,
+        diagnosis: "习惯先看清条件、代价和退路再做决定，对空洞的承诺与盲目热血不大感冒。该划清的账目和边界不会含糊，也不轻易做超出自身承受力的好人。\n旁人或许会觉得你偏现实、有些冷淡，但你并非存心害人，只是不想因为一时糊涂害自己吃大亏。",
+        oneLine: "一言以蔽之嘛，大概是「把边界划得清清楚楚的人」。",
+        comment: "到了卡斯托拉那种数着铜币过日子的地方，你这份清醒可是很耐活的哦。虽然嘴上算得精明，真谈妥合作条件时，你反而不容易因为一时情绪上头乱了分寸呢。"
+      },
+      blunt_vanguard: {
+        name: "嘴硬心软的破局者",
+        brief: "受不了干耗，急了会直接开口先迈一步",
+        vec: { coord: 54, logic: 34, candor: 70, empathy: 64, resolve: 70, indep: 48 },
+        minHarm: 0, minMalice: 0,
+        diagnosis: "藏不住情绪，讨厌拐弯抹角和无休止的犹豫。遇上僵持场面时，哪怕自己心里也在打鼓，还是容易忍不住先开口或先迈出那一步。\n偶尔会因为性子急把话说重，事后心里过意不去又会别扭地补救。",
+        oneLine: "一言以蔽之嘛，大概是「靠往前迈步来压住心慌的人」。",
+        comment: "藏不住话，也最受不了所有人互相看着却谁也不开口的沉默呢。虽然步子迈太急有时会不小心踩坑，但只要有你先去打破那片死寂，后面还在发懵的人也就更容易跟上脚步啦。"
+      },
+      quiet_lens: {
+        name: "边缘的敏锐旁观者",
+        brief: "不爱抢话头，习惯退半步先看清周围动静",
+        vec: { coord: 38, logic: 68, candor: 34, empathy: 46, resolve: 38, indep: 68 },
+        minHarm: 0, minMalice: 0,
+        diagnosis: "不爱凑到人群正中抢风头，更习惯站在边上安静观察每个人的神态和处境。没有看清局势前不轻易表态，也不轻易交托信任。\n表面略显疏离，其实并非麻木，只是需要更多时间确认眼前的人和事靠不靠谱。",
+        oneLine: "一言以蔽之嘛，大概是「先看清牌桌才肯落座的人」。",
+        comment: "大家吵成一团的时候，你多半正缩在边上安静记着每个人的反应吧？平时懒得抢着出头，偶尔冒出来的一句提醒，却偏偏总能戳中要害呢。"
+      },
+      polite_mask: {
+        name: "体面的温和保持者",
+        brief: "礼貌周全少起冲突，但真正想法藏得很深",
+        vec: { coord: 66, logic: 62, candor: 32, empathy: 54, resolve: 46, indep: 46 },
+        minHarm: 0, minMalice: 0,
+        diagnosis: "待人客气得体，懂得照顾场面、避免正面僵持。陌生人初见通常会觉得你随和好说话，却不大容易猜出你心里真正喜不喜欢这件事。\n礼貌既是你习惯的教养，也顺带替你留出了一截舒适的安全距离。",
+        oneLine: "一言以蔽之嘛，大概是「用礼貌悄悄留出缓冲带的人」。",
+        comment: "「抱歉」「不好意思」「麻烦你了」——这些客气话从你嘴里说出来可真顺耳呀。把分寸端得这么稳，不过真到了喘不过气的时候，可别一直硬笑着替大家撑场哦。"
+      },
+      stubborn_keeper: {
+        name: "较真的固执守约者",
+        brief: "对约定和公平较真，不爱敷衍也不愿占便宜",
+        vec: { coord: 50, logic: 54, candor: 70, empathy: 56, resolve: 66, indep: 58 },
+        minHarm: 0, minMalice: 0,
+        diagnosis: "认定的规矩和约定会一板一眼守到底，既讨厌被占便宜，也不屑去占别人便宜。在敷衍含糊的环境里有时显得太直、不懂转弯，容易因此磕碰。\n可一旦真答应了谁，哪怕局面吃紧也很难昧着良心半路撂挑子。",
+        oneLine: "一言以蔽之嘛，大概是「不肯把底线打折的较真派」。",
+        comment: "揣着这么直愣愣的脾气进那座边境城，前期大概少不了和爱占便宜的家伙闹别扭吧？不过话又说回来，在真要并肩活命的地方，像你这样守约的人可是格外难得的哦。"
+      },
+      fragile_ember: {
+        name: "心软的纠结理想家",
+        brief: "容易动摇发慌，却舍不得把温柔底线扔掉",
+        vec: { coord: 58, logic: 34, candor: 50, empathy: 72, resolve: 36, indep: 36 },
+        minHarm: 0, minMalice: 0,
+        diagnosis: "共情很强，面对粗暴与冰冷的现实时容易心里发堵、犹豫不决。你本就不是铁石心肠的人，碰上危险会怕、会退缩。\n可即便如此，你依然很难对着身边的苦难装作看不见，总在自保和心软之间反复拉扯。",
+        oneLine: "一言以蔽之嘛，大概是「发着抖却舍不得丢掉心软的人」。",
+        comment: "真有点替你捏把汗呢——去到那座不怎么讲温情的石头城，心软的家伙肯定会比旁人更难受一些。可正因为你还肯为别人心里发堵，你才一直都还是活生生的人呀。"
+      },
+      prickly_rebel: {
+        name: "带刺的戒备独行派",
+        brief: "反感被人指手画脚，边界强、不轻信任何人",
+        vec: { coord: 34, logic: 50, candor: 66, empathy: 40, resolve: 66, indep: 72 },
+        minHarm: 0, minMalice: 0,
+        diagnosis: "极度反感被陌生人擅自安排命运或道德绑架。遇上不公或强行摊派的事会干脆怼回去，说话有时带着点生硬与不耐烦，显得不那么合群。\n那股硬邦邦的劲头并不是存心作恶，只是不习惯把命运交给别人拿捏，宁可自己盯着底线走。",
+        oneLine: "一言以蔽之嘛，大概是「不肯乖乖听人摆布的硬脾气」。",
+        comment: "谁要是想随随便便使唤你，大概马上就会撞到硬钉子上吧？刚进城时说不定会和爱发号施令的家伙不太对付，不过这份警觉，至少能帮你少吃不少哑巴亏哦。"
+      },
+      cold_strategist: {
+        name: "越界的功利自保者",
+        brief: "为了自身利益愿意逾越常理与规矩，对陌生人极度冷硬",
+        vec: { coord: 40, logic: 64, candor: 36, empathy: 32, resolve: 60, indep: 64 },
+        minHarm: 2, minMalice: 1,
+        diagnosis: "你在多道情景里都表现出为了省事、避险或得利而主动越过常规底线的倾向。对你来说，陌生人的损失与委屈远不如保住自己的筹码实在。\n这不是单纯的谨慎自保，而是真的愿意在必要时把代价转嫁到别人头上。",
+        oneLine: "一言以蔽之嘛，大概是「真到了关头敢拿别人垫底的人」。",
+        comment: "哎呀，好几个情景里你都没怎么犹豫，就把麻烦和代价顺手甩给旁人了呢。卡斯托拉城外确实没人拿道德尺子量你，只是这种做法一旦被看穿，周围人可不会再放心把后背交给你哦。"
+      },
+      abyss_opportunist: {
+        name: "冷酷的越界掠夺者",
+        brief: "多次主动损人利己，几乎不受寻常良知束缚",
+        vec: { coord: 30, logic: 54, candor: 40, empathy: 24, resolve: 66, indep: 68 },
+        minHarm: 3, minMalice: 2,
+        diagnosis: "在连续几道不同的处境里，你都不只选择自保，还一再做出了主动损人、趁火打劫甚至把危险引向他人的决定。寻常的愧疚和同情对你约束极弱。\n你未必天生精通算计，但在面对陌生人时，你确实比绝大多数普通人更敢突破底线。",
+        oneLine: "一言以蔽之嘛，大概是「连最后一丝客气都懒得留的危险家伙」。",
+        comment: "哇……连着好几件事都干脆选了最伤人的那一条呀。你确实比大多数刚掉进来的人更不在乎底线呢。不过别怪我没提醒你哦：当你随时准备把身边人推出去挡灾时，你也得独自防着身后所有人的眼睛。"
+      }
+    };
+
+    function createDefaultState() {
+      return {
+        step: 1,
+        entryMode: "quiz", // 'quiz' | 'direct'
+        name: "",
+        gender: "男性",
+        age: "young",
+        heightCm: 172,
+        appearanceMark: "",
+        build: "toned",
+        habit: "agile",
+        style: "front_blade",
+        talentGrade: "C",
+        talentRolled: false,
+        innateTrait: "plain_grit",
+        flaw: "none",
+        aiDepth: "strict",
+        exportLen: "standard",
+        nightMode: false,
+        collapsedToBookmark: false,
+        quizIndex: 0,
+        quizCompleted: false,
+        quizSkipped: false,
+        blindRolled: false,
+        singleEditReturn: false,
+        answers: {}, // 0..8 -> 0..3
+        reflexKey: "phone",
+        dims: { coord: 50, logic: 50, candor: 50, empathy: 50, resolve: 50, indep: 50 },
+        harmCount: 0,
+        maliceCount: 0,
+        evil: 10,
+        testedArch1: "undef",
+        testedArch2: null,
+        closePair: false,
+        finalArchetype: "undef",
+        archLocked: false,  // 玩家手动锁定的性格
+        evilLocked: false,  // 玩家手动锁定的暗面倾向（与性格独立）
+        activeEditor: null, // 'arch' | 'evil' | 'reflex' | 'custom' | null
+        customTrait: ""
+      };
+    }
+
+    let state = createDefaultState();
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, Math.round(val)));
+    }
+
+    /* 仅限当前会话的临时草稿保存（完成或彻底重来时清除） */
+    function saveDraft() {
+      try {
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function clearDraft() {
+      try {
+        sessionStorage.removeItem(DRAFT_KEY);
+      } catch (e) {}
+    }
+
+    function loadDraftIfAny() {
+      try {
+        const raw = sessionStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && parsed.step >= 1 && parsed.step <= 4) {
+          state = Object.assign(createDefaultState(), parsed);
+        }
+      } catch (e) {}
+    }
+
+    /* 结合性别的精准身高判定（140 到 205 cm） */
+    function evaluateHeight(cm, gender) {
+      const h = clamp(parseInt(cm, 10) || 170, 140, 205);
+      const offset = gender === "女性" ? -10 : (gender === "中性" ? -5 : 0);
+
+      if (h < 160 + offset) {
+        return {
+          tier: "tiny", label: "非常娇小",
+          note: `${h} cm 在人群里显得相当小巧，钻墙洞与藏身很顺手，正面拼力气相对吃亏。`,
+          mods: { str: -8, agi: 14, end: -4, per: 5 }
+        };
+      }
+      if (h < 169 + offset) {
+        return {
+          tier: "short", label: "偏矮小巧",
+          note: `${h} cm 重心偏低、转身灵活，拿轻便短兵器与贴近躲闪会比较顺手。`,
+          mods: { str: -4, agi: 10, end: 0, per: 4 }
+        };
+      }
+      if (h < 178 + offset) {
+        return {
+          tier: "medium", label: "中等匀称",
+          note: `${h} cm 属于标准匀称的比例，进退协调，适配绝大多数常规装备与动作。`,
+          mods: { str: 3, agi: 5, end: 4, per: 2 }
+        };
+      }
+      if (h < 186 + offset) {
+        return {
+          tier: "tall", label: "高挑修长",
+          note: `${h} cm 步幅大、视野开阔，挥剑与拉长弓时臂展有一定优势。`,
+          mods: { str: 8, agi: 3, end: 5, per: 4 }
+        };
+      }
+      return {
+        tier: "giant", label: "高大魁梧",
+        note: `${h} cm 站姿很有存在感，适合扛住正面冲撞，但在窄矿道里躲闪略吃亏。`,
+        mods: { str: 15, agi: -8, end: 12, per: 2 }
+      };
+    }
+
+    function setEntryMode(mode) {
+      state.entryMode = mode;
+      document.getElementById("modeQuizBtn").classList.toggle("selected", mode === "quiz");
+      document.getElementById("modeDirectBtn").classList.toggle("selected", mode === "direct");
+      document.getElementById("step2NextBtn").textContent = mode === "direct" ? "直接进入确认与捏人" : "进入十题问答";
+      saveDraft();
+    }
+
+    function onNameInput(val) {
+      state.name = val;
+      saveDraft();
+    }
+
+    function onHeightSliderInput(rawVal) {
+      const num = parseInt(rawVal, 10);
+      if (!isNaN(num)) state.heightCm = clamp(num, 140, 205);
+      syncHeightUI(true);
+      saveDraft();
+    }
+
+    function onHeightNumberInput(rawVal) {
+      const num = parseInt(rawVal, 10);
+      if (!isNaN(num) && num >= 140 && num <= 205) {
+        state.heightCm = num;
+        syncHeightUI(false);
+        saveDraft();
+      }
+    }
+
+    function onHeightNumberBlur() {
+      const inputEl = document.getElementById("heightNumInput");
+      const num = parseInt(inputEl.value, 10);
+      state.heightCm = clamp(isNaN(num) ? state.heightCm : num, 140, 205);
+      syncHeightUI(true);
+      saveDraft();
+    }
+
+    function syncHeightUI(forceInputText = true) {
+      const info = evaluateHeight(state.heightCm, state.gender);
+      const inputEl = document.getElementById("heightNumInput");
+      const sliderEl = document.getElementById("heightSlider");
+      if (forceInputText && inputEl) inputEl.value = state.heightCm;
+      if (sliderEl) sliderEl.value = state.heightCm;
+      document.getElementById("heightJudgeBadge").textContent = `${state.heightCm} cm ${info.label}`;
+      document.getElementById("heightJudgeNote").textContent = info.note;
+      updateStep2Whisper();
+    }
+
+    function updateStep2Whisper() {
+      const el = document.getElementById("step2WhisperText");
+      if (!el) return;
+      const nm = (state.name || "").trim();
+      const callName = nm ? `${nm}，` : "";
+      let extra = "想亲手挑开局难度就直接选，想试一把手气的话，就点那颗掷骰抽签按钮嘛。";
+      if (state.heightCm >= 190) {
+        extra = `哇，${state.heightCm} cm 的个头呢，以后钻矮矿道可得记得护好额头哦。`;
+      } else if (state.heightCm <= 154) {
+        extra = `哎呀，${state.heightCm} cm 的小巧个头，以后钻废城墙洞倒是意外地占便宜呢。`;
+      }
+      el.textContent = `好，记下来啦，${callName}现在低头打量一下自己吧——身高、体型，还有这副身体里留着的底子和习惯。${extra}`;
+    }
+
+    function pickRandomName() {
+      const input = document.getElementById("charName");
+      const list = RANDOM_NAMES[state.gender] || RANDOM_NAMES["中性"];
+      const pool = list.filter(n => n !== input.value.trim());
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      input.value = picked;
+      state.name = picked;
+      saveDraft();
+    }
+
+    function toggleTheme() {
+      state.nightMode = !state.nightMode;
+      applyThemeUI();
+      saveDraft();
+    }
+
+    function applyThemeUI() {
+      document.body.classList.toggle("night-mode", !!state.nightMode);
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = state.nightMode ? "昼纸" : "夜灯";
+    }
+
+    function onAppearanceInput(val) {
+      state.appearanceMark = val;
+      saveDraft();
+    }
+
+    function pickRandomAppearance() {
+      const input = document.getElementById("appearanceMarkInput");
+      const pool = APPEARANCE_MARKS.filter(x => x !== (input.value || "").trim());
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      input.value = picked;
+      state.appearanceMark = picked;
+      saveDraft();
+    }
+
+    function renderFlawPicker() {
+      const box = document.getElementById("flawOptions");
+      if (!box) return;
+      box.innerHTML = "";
+      Object.keys(HUMAN_FLAWS).forEach(k => {
+        const f = HUMAN_FLAWS[k];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-card" + (state.flaw === k ? " selected" : "");
+        btn.innerHTML = `<div class="opt-name">${f.name}</div><div class="opt-desc">${f.desc}</div>`;
+        btn.addEventListener("click", () => {
+          state.flaw = k;
+          renderFlawPicker();
+          saveDraft();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function triggerBlindRoll() {
+      const gRoll = Math.random();
+      state.gender = gRoll < 0.46 ? "男性" : (gRoll < 0.92 ? "女性" : "中性");
+      const names = RANDOM_NAMES[state.gender];
+      state.name = names[Math.floor(Math.random() * names.length)];
+
+      const aRoll = Math.random();
+      state.age = aRoll < 0.38 ? "teen" : (aRoll < 0.72 ? "young" : (aRoll < 0.9 ? "adult" : "veteran"));
+
+      const baseH = state.gender === "女性" ? 161 : (state.gender === "中性" ? 167 : 173);
+      state.heightCm = clamp(baseH + Math.round((Math.random() - 0.5) * 24), 146, 196);
+      state.appearanceMark = Math.random() < 0.75 ? APPEARANCE_MARKS[Math.floor(Math.random() * APPEARANCE_MARKS.length)] : "";
+
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      state.build = pick(["slim", "toned", "sturdy", "muscular"]);
+      state.habit = pick(["sport", "agile", "sharp", "calm", "dreamer"]);
+      state.style = pick(["front_shield", "front_blade", "flank_rogue", "back_bow", "back_magic", "back_heal"]);
+      state.flaw = Math.random() < 0.55 ? pick(["acrophobia", "clean_freak", "myopia", "stubborn_face", "daydream"]) : "none";
+      rollTalentAndTrait();
+
+      state.reflexKey = pick(Object.keys(REFLEX_OPTIONS));
+      state.quizSkipped = true;
+      state.quizCompleted = false;
+      state.blindRolled = true;
+      state.singleEditReturn = false;
+      state.archLocked = false;
+      state.evilLocked = false;
+
+      // 盲盒肉穿也随机摇出一种真实性格轮廓与对应温和暗面分（跳过问答仍严格保持“暂不定义”）
+      const normalArchKeys = Object.keys(ARCHETYPES).filter(k => k !== "undef" && k !== "abyss_opportunist");
+      const rolledArch = pick(normalArchKeys);
+      state.finalArchetype = rolledArch;
+      state.testedArch1 = rolledArch;
+      state.testedArch2 = null;
+      state.closePair = false;
+      state.dims = Object.assign({}, ARCHETYPES[rolledArch].vec);
+      state.evil = rolledArch === "cold_strategist" ? 56 : pick([10, 14, 18, 24, 30]);
+
+      syncStaticControlsFromState();
+      goStep(4);
+      showToast(`盲盒肉穿完成：${state.name}（${state.talentGrade}级 ${TALENT_GRADES[state.talentGrade].name}）`);
+    }
+
+    function setAiDepth(mode) {
+      state.aiDepth = mode;
+      document.getElementById("aiDepthStrictBtn").classList.toggle("selected", mode === "strict");
+      document.getElementById("aiDepthSoftBtn").classList.toggle("selected", mode === "soft");
+      saveDraft();
+    }
+
+    function setExportLen(len) {
+      state.exportLen = len;
+      document.getElementById("lenStdBtn").classList.toggle("selected", len === "standard");
+      document.getElementById("lenMiniBtn").classList.toggle("selected", len === "mini");
+      saveDraft();
+    }
+
+    function jumpToSingleQuestion(qIdx) {
+      clearTimeout(window._autoNextTimer);
+      state.quizIndex = qIdx;
+      state.quizSkipped = false;
+      state.singleEditReturn = true;
+      renderQuizQuestion();
+      goStep(3);
+    }
+
+    function collapseToBookmark(summary) {
+      state.collapsedToBookmark = true;
+      document.getElementById("appSheet").style.display = "none";
+      const bar = document.getElementById("bookmarkBar");
+      document.getElementById("bookmarkText").textContent = summary;
+      bar.classList.add("active");
+    }
+
+    function expandFromBookmark() {
+      state.collapsedToBookmark = false;
+      document.getElementById("bookmarkBar").classList.remove("active");
+      document.getElementById("appSheet").style.display = "block";
+    }
+
+    function attachKeyboardBehavior(el) {
+      if (!el || el._kbBound) return;
+      el._kbBound = true;
+      el.addEventListener("focus", () => {
+        setTimeout(() => {
+          if (typeof el.scrollIntoView === "function") {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 180);
+      });
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); el.blur(); }
+      });
+    }
+
+    function bindKeyboardGuard() {
+      ["charName", "appearanceMarkInput", "heightNumInput"].forEach(id => {
+        attachKeyboardBehavior(document.getElementById(id));
+      });
+    }
+
+    function syncStaticControlsFromState() {
+      applyThemeUI();
+      document.getElementById("charName").value = state.name || "";
+      const appEl = document.getElementById("appearanceMarkInput");
+      if (appEl) appEl.value = state.appearanceMark || "";
+      setAiDepth(state.aiDepth || "strict");
+      setExportLen(state.exportLen || "standard");
+      setEntryMode(state.entryMode);
+      ["genderOptions:gender", "ageOptions:age", "buildOptions:build", "habitOptions:habit", "styleOptions:style"].forEach(pair => {
+        const [cid, key] = pair.split(":");
+        const box = document.getElementById(cid);
+        box.querySelectorAll(".opt-card").forEach(btn => {
+          btn.classList.toggle("selected", btn.dataset.value === state[key]);
+        });
+      });
+      syncHeightUI(true);
+      renderTalentGradePicker();
+      renderInnateTraitPicker();
+      renderFlawPicker();
+      renderQuizQuestion();
+    }
+
+    function initSelectors() {
+      bindOptionGroup("genderOptions", "gender", () => {
+        if (state.gender === "女性" && state.heightCm === 172) state.heightCm = 162;
+        else if (state.gender === "男性" && state.heightCm === 162) state.heightCm = 172;
+        syncHeightUI(true);
+      });
+      bindOptionGroup("ageOptions", "age");
+      bindOptionGroup("buildOptions", "build");
+      bindOptionGroup("habitOptions", "habit");
+      bindOptionGroup("styleOptions", "style");
+
+      loadDraftIfAny();
+      bindKeyboardGuard();
+      syncStaticControlsFromState();
+      goStep(state.step, false);
+    }
+
+    function bindOptionGroup(containerId, stateKey, onChange) {
+      const container = document.getElementById(containerId);
+      const buttons = container.querySelectorAll(".opt-card");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          state[stateKey] = btn.dataset.value;
+          if (typeof onChange === "function") onChange();
+          saveDraft();
+        });
+      });
+    }
+
+    function renderTalentGradePicker() {
+      const container = document.getElementById("talentGradeOptions");
+      container.innerHTML = "";
+      ["S", "A", "B", "C", "D", "E"].forEach(code => {
+        const item = TALENT_GRADES[code];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "grade-btn" + (state.talentGrade === code ? " selected" : "");
+        btn.dataset.value = code;
+        btn.innerHTML = `<div class="grade-letter">${code}</div><div class="grade-sub">${item.name}</div>`;
+        btn.addEventListener("click", () => {
+          state.talentGrade = code;
+          state.talentRolled = false;
+          renderTalentGradePicker();
+          saveDraft();
+        });
+        container.appendChild(btn);
+      });
+      const cur = TALENT_GRADES[state.talentGrade];
+      document.getElementById("talentPreviewNote").textContent = `${cur.grade}级「${cur.name}」—— ${cur.desc}`;
+    }
+
+    function renderInnateTraitPicker() {
+      const container = document.getElementById("innateTraitOptions");
+      container.innerHTML = "";
+      Object.keys(INNATE_TRAITS).forEach(key => {
+        const item = INNATE_TRAITS[key];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-card" + (state.innateTrait === key ? " selected" : "");
+        btn.dataset.value = key;
+        btn.innerHTML = `<div class="opt-name">${item.name}（${item.hint}）</div><div class="opt-desc">${item.desc}</div>`;
+        btn.addEventListener("click", () => {
+          state.innateTrait = key;
+          state.talentRolled = false;
+          renderInnateTraitPicker();
+          saveDraft();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function rollTalentAndTrait() {
+      const roll = Math.random() * 100;
+      let grade = "C";
+      if (roll < 5) grade = "S";
+      else if (roll < 18) grade = "A";
+      else if (roll < 42) grade = "B";
+      else if (roll < 74) grade = "C";
+      else if (roll < 91) grade = "D";
+      else grade = "E";
+
+      const keys = Object.keys(INNATE_TRAITS);
+      state.talentGrade = grade;
+      state.innateTrait = keys[Math.floor(Math.random() * keys.length)];
+      state.talentRolled = true;
+      renderTalentGradePicker();
+      renderInnateTraitPicker();
+      saveDraft();
+      showToast(`抽签结果：${grade}级「${TALENT_GRADES[grade].name}」＋「${INNATE_TRAITS[state.innateTrait].name}」`);
+    }
+
+    function finishStep2() {
+      const val = parseInt(document.getElementById("heightNumInput").value, 10);
+      state.heightCm = clamp(isNaN(val) ? 170 : val, 140, 205);
+      syncHeightUI(true);
+
+      if (state.entryMode === "direct") {
+        skipQuizToUndef();
+      } else {
+        goStep(3);
+      }
+    }
+
+    /* 第三幕：十题问答（导语仅第1题展开） */
+    function renderQuizQuestion() {
+      const idx = state.quizIndex;
+      const item = QUIZ_LIST[idx];
+      document.getElementById("quizIntroWhisper").style.display = idx === 0 ? "block" : "none";
+      document.getElementById("quizCounter").textContent = `问题 ${idx + 1} / ${QUIZ_LIST.length}`;
+      document.getElementById("quizQuestion").textContent = item.q;
+
+      const dotsWrap = document.getElementById("quizDots");
+      dotsWrap.innerHTML = "";
+      QUIZ_LIST.forEach((q, i) => {
+        const dot = document.createElement("div");
+        const answered = q.isReflex ? !!state.reflexKey && state.answers[i] !== undefined : state.answers[i] !== undefined;
+        dot.className = "quiz-dot" + (i === idx ? " current" : (answered ? " done" : ""));
+        dot.addEventListener("click", () => {
+          if (answered || i <= idx) {
+            clearTimeout(window._autoNextTimer);
+            state.quizIndex = i;
+            renderQuizQuestion();
+            saveDraft();
+          }
+        });
+        dotsWrap.appendChild(dot);
+      });
+
+      const optBox = document.getElementById("quizOptions");
+      optBox.innerHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-choice" + (state.answers[idx] === optIdx ? " selected" : "");
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => {
+          state.answers[idx] = optIdx;
+          if (item.isReflex && opt.reflexKey) state.reflexKey = opt.reflexKey;
+          renderQuizQuestion();
+          saveDraft();
+          const flashEl = document.getElementById("whisperFlash");
+          const hasFlash = KEY_FLASH[idx] && KEY_FLASH[idx][optIdx];
+          if (flashEl && hasFlash) {
+            flashEl.textContent = KEY_FLASH[idx][optIdx];
+            flashEl.classList.add("show");
+          }
+          clearTimeout(window._autoNextTimer);
+          window._autoNextTimer = setTimeout(() => {
+            if (flashEl) flashEl.classList.remove("show");
+            if (state.step === 3 && state.quizIndex === idx) {
+              nextQuiz();
+            }
+          }, hasFlash ? 900 : 320);
+        });
+        optBox.appendChild(btn);
+      });
+
+      document.getElementById("quizPrevBtn").textContent = state.singleEditReturn
+        ? "取消并返回诊断"
+        : (idx === 0 ? "退回外形设定" : "上一题");
+      document.getElementById("quizNextBtn").textContent = state.singleEditReturn
+        ? "改完返回诊断"
+        : (idx === QUIZ_LIST.length - 1 ? "看看她的猜测" : "下一题");
+    }
+
+    function prevQuiz() {
+      clearTimeout(window._autoNextTimer);
+      if (state.singleEditReturn) {
+        state.singleEditReturn = false;
+        goStep(4);
+        return;
+      }
+      if (state.quizIndex === 0) goStep(2);
+      else {
+        state.quizIndex--;
+        renderQuizQuestion();
+        saveDraft();
+      }
+    }
+
+    function nextQuiz() {
+      clearTimeout(window._autoNextTimer);
+      if (state.answers[state.quizIndex] === undefined) {
+        showToast("顺着第一反应选一个吧，或点右上角暂不定义");
+        return;
+      }
+      if (state.singleEditReturn) {
+        state.singleEditReturn = false;
+        state.quizCompleted = true;
+        state.quizSkipped = false;
+        state.blindRolled = false;
+        computePersonalityFromQuiz();
+        goStep(4);
+        showToast("已按修改后的答案重新计算诊断");
+        return;
+      }
+      if (state.quizIndex < QUIZ_LIST.length - 1) {
+        state.quizIndex++;
+        renderQuizQuestion();
+        saveDraft();
+      } else {
+        state.quizCompleted = true;
+        state.quizSkipped = false;
+        state.blindRolled = false;
+        computePersonalityFromQuiz();
+        goStep(4);
+      }
+    }
+
+    /* 跳过或直接捏人：默认落到明确的「暂不定义」，绝不冒充已自主选中某个性格 */
+    function skipQuizToUndef() {
+      clearTimeout(window._autoNextTimer);
+      state.quizSkipped = true;
+      state.quizCompleted = false;
+      state.blindRolled = false;
+      state.singleEditReturn = false;
+      state.dims = { coord: 50, logic: 50, candor: 50, empathy: 50, resolve: 50, indep: 50 };
+      state.harmCount = 0;
+      state.maliceCount = 0;
+      if (!state.evilLocked) state.evil = 10;
+      state.testedArch1 = "undef";
+      state.testedArch2 = null;
+      state.closePair = false;
+      if (!state.archLocked) state.finalArchetype = "undef";
+      state.activeEditor = null;
+      goStep(4);
+    }
+
+    function restartQuizFromFirst() {
+      state.quizIndex = 0;
+      state.quizSkipped = false;
+      state.archLocked = false;
+      state.evilLocked = false;
+      state.activeEditor = null;
+      renderQuizQuestion();
+      goStep(3);
+    }
+
+    function returnLastQuiz() {
+      state.quizSkipped = false;
+      state.quizIndex = QUIZ_LIST.length - 1;
+      renderQuizQuestion();
+      goStep(3);
+    }
+
+    /* 校准后的归一化六维与独立暗面计分（零触顶、自保绝不记恶） */
+    function computePersonalityFromQuiz() {
+      const sum = { coord: 0, logic: 0, candor: 0, empathy: 0, resolve: 0, indep: 0 };
+      const cnt = { coord: 0, logic: 0, candor: 0, empathy: 0, resolve: 0, indep: 0 };
+      let h = 0, m = 0;
+
+      for (let i = 0; i < 9; i++) {
+        const chosen = state.answers[i];
+        if (chosen === undefined) continue;
+        const opt = QUIZ_LIST[i].options[chosen];
+        Object.keys(opt.d).forEach(k => { sum[k] += opt.d[k]; cnt[k]++; });
+        h += opt.h;
+        m += opt.m;
+      }
+
+      const dims = {};
+      DIM_META.forEach(meta => {
+        const k = meta.key;
+        dims[k] = cnt[k] === 0 ? 50 : clamp(50 + (sum[k] / (cnt[k] + 1.2)) * 44, 14, 86);
+      });
+
+      const computedEvil = clamp(10 + h * 14 + m * 7, 6, 95);
+
+      state.dims = dims;
+      state.harmCount = h;
+      state.maliceCount = m;
+      if (!state.evilLocked) state.evil = computedEvil;
+
+      // 匹配 12 型（排除 undef；两暗面型受真实越界行为硬门槛约束）
+      const ranked = [];
+      Object.keys(ARCHETYPES).forEach(key => {
+        if (key === "undef") return;
+        const a = ARCHETYPES[key];
+        if (h < a.minHarm || m < a.minMalice) return;
+        let dist = 0;
+        DIM_META.forEach(meta => {
+          const diff = dims[meta.key] - a.vec[meta.key];
+          dist += diff * diff;
+        });
+        dist = Math.sqrt(dist);
+        if (a.minHarm >= 3 && h >= 3 && m >= 2) dist *= 0.65;
+        else if (a.minHarm === 2 && h >= 2 && m >= 1) dist *= 0.85;
+        ranked.push({ key, dist });
+      });
+
+      ranked.sort((a, b) => a.dist - b.dist);
+      state.testedArch1 = ranked[0] ? ranked[0].key : "untamed_gentle";
+      state.testedArch2 = ranked[1] ? ranked[1].key : null;
+      state.closePair = !!(ranked[1] && (ranked[1].dist - ranked[0].dist) <= 5.5);
+
+      if (!state.archLocked) {
+        state.finalArchetype = state.testedArch1;
+      }
+    }
+
+    function getEvilTier(val) {
+      if (val <= 18) return { name: "未见越界", short: "清澈", desc: "答题中没有出现主动损人越界的行为，保有普通人的善意与底线。" };
+      if (val <= 36) return { name: "寻常分寸", short: "寻常", desc: "以正常人的处事边界为主，偶尔会有自保或计较，谈不上作恶。" };
+      if (val <= 58) return { name: "灰度倾斜", short: "灰度", desc: "在部分情境里愿意为了省事或利己越过常规规矩。" };
+      if (val <= 78) return { name: "明显越界", short: "越界", desc: "多次愿意以他人受损为代价换取自身利益或脱身。" };
+      return { name: "冷酷无羁", short: "极暗", desc: "几乎不受常规道德拘束，多次在紧要处主动将代价与风险推给他人。" };
+    }
+
+    /* 依据真实回答拼出带证据链的女神点评（绝不臆造未问过的快感或技能） */
+    function buildGoddessReply() {
+      const arch = ARCHETYPES[state.finalArchetype];
+      const evilTier = getEvilTier(state.evil);
+      const displayName = (state.name || "").trim() || "你";
+
+      const extras = [];
+      if (state.heightCm >= 190) extras.push(`对了${displayName}，${state.heightCm} cm 的个头以后进矮矿道，可千万记得护着额头哦。`);
+      if (state.age === "teen" && state.dims.logic >= 68) extras.push("明明看着才十六七岁，算起利害却比不少大人还冷静嘛，真让人意外呢。");
+      if (state.age === "veteran" && state.finalArchetype === "blunt_vanguard") extras.push("三十多岁还留着这股忍不住先迈一步的直脾气，倒让人觉得挺可爱的呢。");
+      if (state.heightCm <= 156 && state.innateTrait === "steady_root" && state.style === "front_shield") extras.push("明明是小小一只的轮廓，居然打定主意要举着盾顶在最前面呀，这反差真有意思。");
+      if (state.talentGrade === "E" && state.innateTrait === "blood_awake") extras.push("底子看着像吊车尾，真见了血却反常地冷静——这种组合扔进卡斯托拉，说不定最叫人看不透哦。");
+      const extraSuffix = extras.length > 0 ? `\n\n${extras[0]}` : "";
+
+      if (state.quizSkipped) {
+        if (state.blindRolled && !state.archLocked) {
+          return `闭着眼直接掉进来的盲盒开局呀，${displayName}？这一回运气替你摇出了「${arch.name}」的底色和 ${state.talentGrade} 级天赋——要是不合心意，随时点下面亲手改掉，或者退回「暂不定义」也行哦。${extraSuffix}`;
+        }
+        if (!state.archLocked && state.finalArchetype === "undef") {
+          return `跳过了问答，打算先揣着一张白纸出发吗，${displayName}？这样也不赖嘛。你可以点下面的按钮挑一种性格底色，或者干脆就保持「暂不定义」，等醒来再靠自己的选择慢慢显出轮廓。${extraSuffix}`;
+        }
+        return `跳过了问答，由你自己敲定了「${arch.name}」的轮廓呢（暗面倾向：${state.evil} ${evilTier.name}）。这只是你给自己的底稿，真正醒来之后要怎么活，依然全凭你自己做主哦。${extraSuffix}`;
+      }
+
+      // 从玩家答卷里抓取两处最具体的真实行为回指
+      const q0 = state.answers[0] !== undefined ? QUIZ_LIST[0].options[state.answers[0]].mem : null;
+      const q8 = state.answers[8] !== undefined ? QUIZ_LIST[8].options[state.answers[8]].mem : null;
+      const q3 = state.answers[3] !== undefined ? QUIZ_LIST[3].options[state.answers[3]].mem : null;
+
+      const lines = [];
+      if (q0 && q3) {
+        lines.push(`「${q0}；${q3}。嘿，这些小事我可都替你记着呢。」`);
+      } else if (q0) {
+        lines.push(`「${q0}。嗯嗯，这件事我替你记着呢。」`);
+      }
+
+      if (q8) {
+        const crackIdx = state.answers[8];
+        if (crackIdx === 1) {
+          lines.push(`「还有那道窄缝呀。${q8}。不过嘛……要是留在后头的人喊得出你的名字呢？」`);
+          lines.push("她歪头等了片刻，在纸页上留出一小截空白。「这句不急，等你醒了再填吧。」");
+        } else {
+          lines.push(`「还有那道窄缝呀。${q8}。」`);
+        }
+      }
+
+      if (state.archLocked && state.finalArchetype !== state.testedArch1) {
+        lines.push(`哦？一口推翻了我的猜测，亲手改成「${arch.name}」了吗——行吧行吧，就照你认定的样子记下来，不再拿旧判断框你啦。`);
+      }
+
+      // 若玩家把一个高暗面原型和低暗面分（或反过来）混搭，如实温和点破反差，绝不自相矛盾
+      if (state.evil <= 25 && (state.finalArchetype === "cold_strategist" || state.finalArchetype === "abyss_opportunist")) {
+        lines.push("（悄悄说一句，你的实际暗面倾向明明很低，却偏要给自己贴个偏暗的标签——是在嘴硬，还是打算演一出表里反差呀？）");
+      } else if (state.evil >= 70 && (state.finalArchetype === "fragile_ember" || state.finalArchetype === "weary_anchor")) {
+        lines.push("（哎呀，好有意思的反差：暗面倾向偏高，性格轮廓却挑得这么温和——看来你笑脸下面藏着不小的缝隙呢。）");
+      }
+
+      if (extras.length > 0) lines.push(extras[0]);
+
+      return lines.join("\n\n");
+    }
+
+    /* 公会“更容易上手什么”评估：单次计权、不叠战力、允许并列 */
+    function evaluateGuildEase() {
+      const hInfo = evaluateHeight(state.heightCm, state.gender);
+      const innate = INNATE_TRAITS[state.innateTrait];
+      const styleBoost = STYLE_BOOST[state.style] || {};
+
+      // 基础倾向分（仅反映身体与习惯对各公会的上手容易度，不再重复叠乘天赋与性格奖励）
+      const raw = {
+        warrior: 46 + hInfo.mods.str * 0.6 + hInfo.mods.end * 0.7,
+        swordsman: 46 + hInfo.mods.str * 0.45 + hInfo.mods.agi * 0.55,
+        rogue: 46 + hInfo.mods.agi * 0.75 + hInfo.mods.per * 0.45,
+        hunter: 46 + hInfo.mods.per * 0.75 + hInfo.mods.agi * 0.35,
+        mage: 42,
+        priest: 44
+      };
+
+      if (state.build === "slim") { raw.rogue += 8; raw.mage += 6; raw.warrior -= 7; }
+      if (state.build === "toned") { raw.swordsman += 7; raw.rogue += 5; raw.hunter += 5; }
+      if (state.build === "sturdy") { raw.warrior += 10; raw.priest += 4; raw.rogue -= 7; }
+      if (state.build === "muscular") { raw.warrior += 12; raw.swordsman += 8; raw.rogue -= 4; }
+
+      if (state.habit === "sport") { raw.warrior += 9; raw.swordsman += 7; }
+      if (state.habit === "agile") { raw.rogue += 10; raw.swordsman += 6; }
+      if (state.habit === "sharp") { raw.hunter += 11; raw.rogue += 5; }
+      if (state.habit === "calm") { raw.priest += 13; raw.mage += 5; }
+      if (state.habit === "dreamer") { raw.mage += 16; raw.priest += 5; raw.warrior -= 5; }
+
+      Object.keys(styleBoost).forEach(k => { raw[k] += styleBoost[k] * 0.6; });
+      if (innate && innate.boost) {
+        Object.keys(innate.boost).forEach(k => { raw[k] += innate.boost[k] * 0.55; });
+      }
+
+      const nameMap = {
+        warrior: "战士", swordsman: "剑士", rogue: "盗贼",
+        hunter: "猎人", mage: "魔法使", priest: "神官"
+      };
+
+      const list = Object.keys(nameMap).map(key => {
+        const s = clamp(raw[key], 20, 92);
+        const tag = s >= 74 ? "容易上手" : (s >= 58 ? "正常可练" : (s >= 44 ? "起步略慢" : "较吃力"));
+        return { key, name: nameMap[key], score: s, tag };
+      });
+
+      list.sort((a, b) => b.score - a.score);
+
+      // 支持并列推荐（分差 <= 3 视为并列顺手方向）
+      const topScore = list[0].score;
+      const easyDirs = list.filter(x => (topScore - x.score) <= 3).map(x => x.name);
+      // 仅当最低分真的 < 48 时才提一句相对吃力，否则绝不把高分硬说成“明显短板”
+      const hardDirs = list.filter(x => x.score < 48).map(x => x.name);
+
+      return { heightInfo: hInfo, list, easyDirs, hardDirs };
+    }
+
+    function renderRadarSVG() {
+      const cx = 150, cy = 126, rMax = 80;
+      const count = DIM_META.length;
+      function pt(i, r) {
+        const a = (-Math.PI / 2) + (i * 2 * Math.PI / count);
+        return { x: cx + Math.cos(a) * rMax * r, y: cy + Math.sin(a) * rMax * r };
+      }
+
+      const rings = [0.25, 0.5, 0.75, 1].map(r => {
+        const pts = DIM_META.map((_, i) => { const p = pt(i, r); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="rgba(68,76,87,0.16)" stroke-width="1" />`;
+      }).join("");
+
+      const axes = DIM_META.map((_, i) => {
+        const p = pt(i, 1);
+        return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="rgba(68,76,87,0.16)" stroke-width="1" />`;
+      }).join("");
+
+      const dataPts = DIM_META.map((m, i) => {
+        const p = pt(i, state.dims[m.key] / 100);
+        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+      }).join(" ");
+
+      const dots = DIM_META.map((m, i) => {
+        const p = pt(i, state.dims[m.key] / 100);
+        return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="#587d97" stroke="#fcfaf5" stroke-width="1.2" />`;
+      }).join("");
+
+      const labels = DIM_META.map((m, i) => {
+        const p = pt(i, 1.24);
+        return `
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 2).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c3035">${m.label}</text>
+          <text x="${p.x.toFixed(1)}" y="${(p.y + 11).toFixed(1)}" text-anchor="middle" font-size="10" fill="#587d97">${state.dims[m.key]}</text>
+        `;
+      }).join("");
+
+      document.getElementById("radarContainer").innerHTML = `
+        <svg viewBox="0 0 300 252" xmlns="http://www.w3.org/2000/svg" aria-label="人格六维图">
+          ${rings}${axes}
+          <polygon points="${dataPts}" fill="rgba(88, 125, 151, 0.24)" stroke="#587d97" stroke-width="2" />
+          ${dots}${labels}
+        </svg>
+      `;
+
+      document.getElementById("dimPills").innerHTML = DIM_META.map(m =>
+        `<div class="dim-pill">${m.label}<strong>${state.dims[m.key]}</strong></div>`
+      ).join("");
+    }
+
+    function renderDiagnosisView() {
+      const arch = ARCHETYPES[state.finalArchetype] || ARCHETYPES.undef;
+      const evilTier = getEvilTier(state.evil);
+      const talent = TALENT_GRADES[state.talentGrade];
+      const innate = INNATE_TRAITS[state.innateTrait];
+      const guildEval = evaluateGuildEase();
+      const reflex = REFLEX_OPTIONS[state.reflexKey] || REFLEX_OPTIONS.phone;
+
+      document.getElementById("goddessDynamicReply").textContent = buildGoddessReply();
+      document.getElementById("archetypeTitle").textContent = arch.name;
+
+      // 明确来源标签，绝不把跳过默认写成“自主选择”
+      let sourceLabel = "暂不定义";
+      if (state.archLocked) sourceLabel = "已手动锁定";
+      else if (state.blindRolled) sourceLabel = "盲盒摇出";
+      else if (state.quizCompleted) sourceLabel = "问答猜测";
+      else if (state.quizSkipped) sourceLabel = "未测（默认空白）";
+      document.getElementById("archetypeSourceBadge").textContent = sourceLabel;
+
+      document.getElementById("heroOneLine").textContent = arch.oneLine;
+
+      // 两型接近时展示并列选择，绝不强行把最近的一型套上去
+      const dualBox = document.getElementById("dualPickBox");
+      if (state.quizCompleted && state.closePair && state.testedArch2 && !state.archLocked) {
+        dualBox.style.display = "block";
+        const a1 = ARCHETYPES[state.testedArch1];
+        const a2 = ARCHETYPES[state.testedArch2];
+        document.getElementById("dualPickRow").innerHTML = [state.testedArch1, state.testedArch2].map(k => {
+          const item = ARCHETYPES[k];
+          const sel = state.finalArchetype === k ? " selected" : "";
+          return `
+            <button type="button" class="opt-card${sel}" onclick="pickCloseArchetype('${k}')">
+              <div class="opt-name">${item.name}</div>
+              <div class="opt-desc">${item.brief}</div>
+            </button>
+          `;
+        }).join("");
+      } else {
+        dualBox.style.display = "none";
+      }
+
+      const easyText = guildEval.easyDirs.join(" / ");
+      document.getElementById("heroChips").innerHTML = `
+        <span class="chip">天赋 <strong>${talent.grade}级 ${talent.name}</strong></span>
+        <span class="chip">特质 <strong>${innate.name}</strong></span>
+        <span class="chip">可优先尝试 <strong>${easyText}</strong></span>
+        <span class="chip">暗面倾向 <strong>${state.evil} ${evilTier.name}</strong></span>
+        <span class="chip">残留习惯 <strong>${reflex.short}</strong></span>
+      `;
+
+      // 折叠详情更新
+      document.getElementById("diagBody").textContent = `【性格侧写】\n${arch.diagnosis}`;
+      document.getElementById("goddessLongBody").textContent = `【她的批注】\n${arch.comment}`;
+
+      document.getElementById("evilStatusText").textContent = `${state.evil} / 100（${evilTier.name}）`;
+      document.getElementById("evilBarFill").style.width = `${state.evil}%`;
+      document.getElementById("evilDescText").textContent = evilTier.desc;
+
+      renderRadarSVG();
+
+      document.getElementById("aptBarsList").innerHTML = guildEval.list.map(c => {
+        const isTop = guildEval.easyDirs.includes(c.name);
+        return `
+          <div>
+            <div class="apt-row-head">
+              <strong>${isTop ? "★ " : ""}${c.name}公会</strong>
+              <span style="color:var(--watercolor-blue);font-weight:600;">${c.score}分（${c.tag}）</span>
+            </div>
+            <div class="apt-track"><div class="apt-fill${isTop ? " top" : ""}" style="width:${c.score}%;"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const reviewFold = document.getElementById("reviewFoldBox");
+      const reviewList = document.getElementById("reviewList");
+      if (reviewFold && reviewList) {
+        if (state.quizCompleted) {
+          reviewFold.style.display = "block";
+          reviewList.innerHTML = QUIZ_LIST.slice(0, 9).map((q, i) => {
+            const ansIdx = state.answers[i];
+            const mem = ansIdx !== undefined ? q.options[ansIdx].mem : "未作答";
+            return `<div class="review-row"><span>${i + 1}. ${mem}</span><button type="button" class="review-jump" onclick="jumpToSingleQuestion(${i})">改这题</button></div>`;
+          }).join("");
+        } else {
+          reviewFold.style.display = "none";
+        }
+      }
+
+      renderInlineEditor();
+    }
+
+    function pickCloseArchetype(key) {
+      state.finalArchetype = key;
+      state.archLocked = true;
+      renderDiagnosisView();
+      saveDraft();
+      showToast(`已确认为「${ARCHETYPES[key].name}」`);
+    }
+
+    /* 单项内联修改器：每次只打开当前一项，改选后就地给出变化反馈 */
+    function toggleEditor(tab) {
+      state.activeEditor = state.activeEditor === tab ? null : tab;
+      renderInlineEditor();
+    }
+
+    function showInlineFeedback(msg) {
+      const fb = document.getElementById("inlineFeedback");
+      fb.textContent = msg;
+      fb.classList.add("show");
+    }
+
+    function renderInlineEditor() {
+      ["arch", "evil", "reflex", "custom"].forEach(t => {
+        const el = document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1));
+        if (el) el.classList.toggle("active", state.activeEditor === t);
+      });
+
+      const box = document.getElementById("inlineEditor");
+      const body = document.getElementById("inlineEditorBody");
+      const fb = document.getElementById("inlineFeedback");
+      fb.classList.remove("show");
+
+      if (!state.activeEditor) {
+        box.classList.remove("open");
+        body.innerHTML = "";
+        return;
+      }
+
+      box.classList.add("open");
+
+      if (state.activeEditor === "arch") {
+        body.innerHTML = `<div class="opt-list">${Object.keys(ARCHETYPES).map(key => {
+          const item = ARCHETYPES[key];
+          const sel = state.finalArchetype === key ? " selected" : "";
+          return `
+            <button type="button" class="opt-card${sel}" onclick="selectManualArch('${key}')">
+              <div class="opt-name">${item.name}</div>
+              <div class="opt-desc">${item.brief}</div>
+            </button>
+          `;
+        }).join("")}</div>`;
+      } else if (state.activeEditor === "evil") {
+        const tier = getEvilTier(state.evil);
+        body.innerHTML = `
+          <div style="font-size:0.8rem;color:var(--ink-sub);margin-bottom:4px;">暗面倾向与性格彼此独立，你可以自由制造表里反差；导出文本会严格按当前最终值合成。</div>
+          <div class="slider-row">
+            <input type="range" min="0" max="100" value="${state.evil}" oninput="onEvilSliderChange(this.value)" />
+            <span class="slider-val" id="inlineEvilVal">${state.evil} ${tier.short}</span>
+          </div>
+        `;
+      } else if (state.activeEditor === "reflex") {
+        body.innerHTML = `<div class="opt-list">${Object.keys(REFLEX_OPTIONS).map(k => {
+          const r = REFLEX_OPTIONS[k];
+          const sel = state.reflexKey === k ? " selected" : "";
+          return `
+            <button type="button" class="opt-card${sel}" onclick="selectManualReflex('${k}')">
+              <div class="opt-name">${r.short}</div>
+              <div class="opt-desc">${r.choiceText}</div>
+            </button>
+          `;
+        }).join("")}</div>`;
+      } else if (state.activeEditor === "custom") {
+        const escaped = (state.customTrait || "").replace(/"/g, "&quot;");
+        body.innerHTML = `
+          <label style="display:block;font-size:0.8rem;color:var(--ink-sub);margin-bottom:6px;">本人补充一句（优先级高于模板性格，直接写进开局短档案）：</label>
+          <input type="text" id="inlineCustomInput" value="${escaped}" maxlength="60" placeholder="例如：不喜欢别人替我做主，但愿意听完条件" oninput="onCustomTraitInput(this.value)" />
+        `;
+        attachKeyboardBehavior(document.getElementById("inlineCustomInput"));
+      }
+    }
+
+    function selectManualArch(key) {
+      state.finalArchetype = key;
+      state.archLocked = (key !== "undef");
+      if (!state.quizCompleted && key !== "undef") {
+        state.dims = Object.assign({}, ARCHETYPES[key].vec);
+      }
+      renderDiagnosisView();
+      showInlineFeedback(`已切换为「${ARCHETYPES[key].name}」，暗面倾向保持 ${state.evil} 不受覆盖。`);
+      saveDraft();
+    }
+
+    function onEvilSliderChange(val) {
+      state.evil = clamp(parseInt(val, 10) || 0, 0, 100);
+      state.evilLocked = true;
+      const tier = getEvilTier(state.evil);
+      const lbl = document.getElementById("inlineEvilVal");
+      if (lbl) lbl.textContent = `${state.evil} ${tier.short}`;
+      // 就地同步上方状态，不重绘整块输入防止打断拖动
+      document.getElementById("goddessDynamicReply").textContent = buildGoddessReply();
+      document.getElementById("evilStatusText").textContent = `${state.evil} / 100（${tier.name}）`;
+      document.getElementById("evilBarFill").style.width = `${state.evil}%`;
+      document.getElementById("evilDescText").textContent = tier.desc;
+      const guildEval = evaluateGuildEase();
+      const talent = TALENT_GRADES[state.talentGrade];
+      const innate = INNATE_TRAITS[state.innateTrait];
+      const reflex = REFLEX_OPTIONS[state.reflexKey] || REFLEX_OPTIONS.phone;
+      document.getElementById("heroChips").innerHTML = `
+        <span class="chip">天赋 <strong>${talent.grade}级 ${talent.name}</strong></span>
+        <span class="chip">特质 <strong>${innate.name}</strong></span>
+        <span class="chip">可优先尝试 <strong>${guildEval.easyDirs.join(" / ")}</strong></span>
+        <span class="chip">暗面倾向 <strong>${state.evil} ${tier.name}</strong></span>
+        <span class="chip">残留习惯 <strong>${reflex.short}</strong></span>
+      `;
+      showInlineFeedback(`暗面倾向已调至 ${state.evil}（${tier.name}）。`);
+      saveDraft();
+    }
+
+    function selectManualReflex(key) {
+      state.reflexKey = key;
+      renderDiagnosisView();
+      showInlineFeedback(`首幕残留痕迹已更换为：${REFLEX_OPTIONS[key].short}`);
+      saveDraft();
+    }
+
+    function onCustomTraitInput(val) {
+      state.customTrait = val;
+      saveDraft();
+    }
+
+    /* 第五幕：合成给 AI 的短事实档案（绝不发废弃旧测结果、不透隐藏职业、不替玩家决定队长/入队） */
+    function finalizeProfile() {
+      const displayName = (state.name || "").trim() || "无名旅人";
+      const ageInfo = AGE_DATA[state.age];
+      const arch = ARCHETYPES[state.finalArchetype] || ARCHETYPES.undef;
+      const talent = TALENT_GRADES[state.talentGrade];
+      const innate = INNATE_TRAITS[state.innateTrait];
+      const evilTier = getEvilTier(state.evil);
+      const guildEval = evaluateGuildEase();
+      const reflex = REFLEX_OPTIONS[state.reflexKey] || REFLEX_OPTIONS.phone;
+
+      const buildMap = { slim: "清瘦单薄", toned: "匀称精干", sturdy: "微胖敦实", muscular: "结实健壮" };
+      const clothes = ageInfo.clothes[state.gender] || ageInfo.clothes["中性"];
+      const restLine = state.answers[6] !== undefined ? REST_HABIT[state.answers[6]] : null;
+
+      document.getElementById("farewellText").textContent =
+        `好啦，时间真到喽，${displayName}。你醒来时四周会很暗，脚下只有一条没有护栏的石阶通向高处。至于接下来要先跟谁搭话、要不要接过别人的托付，就全等你自己睁眼去选啦——别太快被吓哭哦。`;
+
+      document.getElementById("echoPreviewBox").innerHTML =
+        `<div style="font-family:var(--serif);font-size:0.8rem;color:var(--watercolor-sage);font-weight:700;margin-bottom:4px;">首幕动作回声预览（随你的第 10 题选择变化）</div>${reflex.firstEcho}`;
+
+      // 根据最终暗面值与最终性格联合合成，彻底杜绝“低暗面分却贴上不受良知束缚描述”的自相矛盾
+      let personaFact = "";
+      const custom = (state.customTrait || "").trim();
+      const isDarkArch = state.finalArchetype === "cold_strategist" || state.finalArchetype === "abyss_opportunist";
+      const isSoftArch = state.finalArchetype === "fragile_ember" || state.finalArchetype === "weary_anchor" || state.finalArchetype === "clumsy_artisan";
+
+      if (state.finalArchetype === "undef") {
+        personaFact = custom
+          ? `本人补充：${custom}。其余性格暂未预先框定，以剧情中的即时言行为准。`
+          : "暂未预先框定性格，完全以玩家在剧情中的即时言行为准。";
+      } else if (isDarkArch && state.evil <= 35) {
+        personaFact = `自定性格标签为「${arch.name}」，但实际暗面倾向很低（${state.evil}/100，${evilTier.name}）——允许外表或自我认知偏冷硬戒备，实际仍守着普通人底线，没有主动损人越界的倾向。`;
+        if (custom) personaFact = `本人补充（最优先）：${custom}。此外${personaFact}`;
+      } else if (isSoftArch && state.evil >= 65) {
+        personaFact = `自定性格标签为「${arch.name}」，但实际暗面倾向偏高（${state.evil}/100，${evilTier.name}）——呈现明显的表里反差，看似温和克制，紧要关头却敢于为了自身利益越界。`;
+        if (custom) personaFact = `本人补充（最优先）：${custom}。此外${personaFact}`;
+      } else {
+        const evilNote = state.evil >= 60
+          ? `道德约束较弱（暗面倾向 ${state.evil}/100，${evilTier.name}）`
+          : (state.evil <= 25 ? `保有普通人的善意底线（暗面倾向 ${state.evil}/100，${evilTier.name}）` : `在自保与人情间有普通分寸（暗面倾向 ${state.evil}/100，${evilTier.name}）`);
+        personaFact = `倾向偏向「${arch.name}」（${arch.brief}），${evilNote}。`;
+        if (custom) personaFact = `本人补充（最优先）：${custom}。此外${personaFact}`;
+      }
+
+      const easyStr = guildEval.easyDirs.join("、");
+      const hardStr = guildEval.hardDirs.length > 0 ? `；${guildEval.hardDirs.join("、")}起步会偏吃力` : "";
+
+      const markStr = (state.appearanceMark || "").trim() ? `，外貌特征：${state.appearanceMark.trim()}` : "";
+      const flawObj = HUMAN_FLAWS[state.flaw] || HUMAN_FLAWS.none;
+      const flawStr = state.flaw && state.flaw !== "none" ? `小毛病：${flawObj.name}（${flawObj.desc}）。` : "";
+      const depthBoundary = state.aiDepth === "soft"
+        ? "旁人只根据肉眼可见的模样和言行做出反应；允许将性格基调轻微融入环境旁白氛围，但绝不替玩家说话、做决定、入队、接任队长，也不提前透露未公开的秘密设定。"
+        : "性格仅作外在印象参考，严禁代写主角心理独白或情绪结论；旁人只根据肉眼可见的模样和言行做出反应，绝不替玩家说话、决定、入队、接任队长，也不提前透露未公开的秘密设定。";
+
+      const stdLines = [
+        `【开局确认】${displayName}，${state.gender}，${ageInfo.short}（${ageInfo.label}），身高 ${state.heightCm} cm（${guildEval.heightInfo.label}），${buildMap[state.build]}${markStr}。只穿着${clothes}（没有防护效果，身上也没有任何原本世界的随身物品）。原本世界的记忆几乎完全想不起来了。`,
+        `【初见印象】${ageInfo.firstImpression}。`,
+        `【保留痕迹】${reflex.short}${restLine ? `；${restLine}` : ""}。${flawStr}`,
+        `【身体与学习底子】学习天赋 ${talent.shortFact}。${innate.exportFact}入城后较容易尝试的方向：${easyStr}${hardStr}（目前还没有加入任何公会，也不会任何战斗技能）。`,
+        `【性格参考】${personaFact}`,
+        `【首幕切入】高塔地下密闭底层，地面仅余微弱法阵余光，面前是无护栏的悬空石制螺旋阶梯。开场先给出这个眼前动静后立刻停下：${reflex.firstEcho}`,
+        `【叙事边界】${depthBoundary}`
+      ];
+
+      const miniLines = [
+        `【主角】${displayName}（${state.gender}/${ageInfo.short}/${state.heightCm}cm/${buildMap[state.build]}${markStr}），仅穿${clothes}，无随身物品。学习天赋 ${talent.grade}级，特质「${innate.name}」${state.flaw !== "none" ? `，小毛病「${flawObj.name}」` : ""}，可优先尝试${easyStr}（均未入会未受训）。`,
+        `【痕迹与性格】${reflex.short}。${personaFact}`,
+        `【开场与边界】高塔地下底层法阵余光与无护栏石阶，先抛出眼前动静后停下：${reflex.firstEcho} ${depthBoundary}`
+      ];
+
+      document.getElementById("finalPrompt").value = (state.exportLen === "mini" ? miniLines : stdLines).join("\n");
+
+      const mvuInit = {
+        name: displayName,
+        gender: state.gender,
+        age_stage: ageInfo.short,
+        height_cm: state.heightCm,
+        appearance: (state.appearanceMark || "").trim(),
+        talent_grade: talent.grade,
+        innate_trait: innate.name,
+        flaw: state.flaw === "none" ? "" : flawObj.name,
+        guild: "未入会",
+        rank: "未登记",
+        silver: 0,
+        copper: 0,
+        day: 1,
+        location: "高塔地下底层"
+      };
+      window.__KASTORA_INIT__ = mvuInit;
+      const mvuBox = document.getElementById("mvuJsonBox");
+      if (mvuBox) mvuBox.value = JSON.stringify(mvuInit, null, 2);
+
+      const hasST = !!getTavernTriggerSlash();
+      const sendBtn = document.getElementById("primarySendBtn");
+      if (sendBtn) sendBtn.textContent = hasST ? "确认并直接发送开局" : "复制开局档案";
+
+      // 清空上次复制状态与临时草稿（本轮创角已完成）
+      const alertBox = document.getElementById("copyAlert");
+      alertBox.className = "copy-alert";
+      alertBox.textContent = "";
+      clearDraft();
+
+      goStep(5);
+    }
+
+    function getTavernTriggerSlash() {
+      if (typeof triggerSlash === "function") return triggerSlash;
+      if (typeof window !== "undefined" && typeof window.triggerSlash === "function") return window.triggerSlash;
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.triggerSlash === "function") {
+          return window.parent.triggerSlash.bind(window.parent);
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function goStep(targetStep, shouldSave = true) {
+      clearTimeout(window._autoNextTimer);
+      if (state.step === 1 && targetStep > 1) {
+        const inputName = document.getElementById("charName").value.trim();
+        if (!inputName) {
+          showToast("先告诉她你的名字吧，也可以点右边随机拾取");
+          document.getElementById("charName").focus();
+          return;
+        }
+        state.name = inputName;
+        syncHeightUI(true);
+      }
+
+      state.step = targetStep;
+      const sheetEl = document.getElementById("appSheet");
+      if (sheetEl) sheetEl.setAttribute("data-step", String(targetStep));
+      document.querySelectorAll(".step-panel").forEach((el, idx) => {
+        el.classList.toggle("active", idx + 1 === targetStep);
+      });
+      const stepNames = ["第一幕", "第二幕", "第三幕", "第四幕", "终幕"];
+      document.getElementById("stepTag").textContent = `${stepNames[targetStep - 1]} / 共五幕`;
+      document.getElementById("progressInk").style.width = `${targetStep * 20}%`;
+
+      if (targetStep === 2) updateStep2Whisper();
+      if (targetStep === 4) renderDiagnosisView();
+      if (shouldSave && targetStep < 5) saveDraft();
+
+      // 优先滚到卡片顶，适配嵌入酒馆的 iframe / 容器环境
+      const sheet = document.getElementById("appSheet");
+      if (sheet && typeof sheet.scrollIntoView === "function") {
+        sheet.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function submitOrCopyArchive() {
+      const text = document.getElementById("finalPrompt").value;
+      const displayName = (state.name || "").trim() || "无名旅人";
+      const slashFn = getTavernTriggerSlash();
+      if (slashFn) {
+        const safeText = text.replace(/\|/g, "｜");
+        const finishSend = () => {
+          setCopyFeedback(true, "已直接发送开局档案到对话中。");
+          collapseToBookmark(`已确认开局档案：${displayName}（${state.talentGrade}级 ${TALENT_GRADES[state.talentGrade].name}）`);
+        };
+        try {
+          const ret = slashFn(`/send ${safeText} | /trigger`);
+          if (ret && typeof ret.then === "function") {
+            ret.then(finishSend).catch(() => copyArchive());
+          } else {
+            finishSend();
+          }
+          return;
+        } catch (e) {}
+      }
+      copyArchive();
+    }
+
+    /* 严格检查 execCommand 返回值，绝不在复制失败时误报成功 */
+    function copyArchive() {
+      const textarea = document.getElementById("finalPrompt");
+      const text = textarea.value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => setCopyFeedback(true, "开局档案已复制到剪贴板，请粘贴到输入栏发送。"))
+          .catch(() => fallbackCopy(textarea));
+      } else {
+        fallbackCopy(textarea);
+      }
+    }
+
+    function fallbackCopy(textarea) {
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy") === true;
+      } catch (e) {
+        ok = false;
+      }
+      if (ok) {
+        setCopyFeedback(true, "开局档案已复制到剪贴板，请粘贴到输入栏发送。");
+      } else {
+        setCopyFeedback(false, "自动复制被当前环境拦截，下方文本框已全选，请长按或按快捷键手动复制。");
+      }
+    }
+
+    function setCopyFeedback(success, msg) {
+      const alertBox = document.getElementById("copyAlert");
+      alertBox.className = "copy-alert " + (success ? "ok" : "warn");
+      alertBox.textContent = msg;
+      showToast(success ? "已复制档案" : "请手动复制下方已全选文本");
+    }
+
+    /* 彻底重来：完整重建初始数据与全部控件，彻底杜绝状态残留 */
+    function resetAll() {
+      clearTimeout(window._autoNextTimer);
+      clearDraft();
+      expandFromBookmark();
+      const keepNight = state.nightMode;
+      state = createDefaultState();
+      state.nightMode = keepNight;
+      syncStaticControlsFromState();
+      goStep(1, false);
+      showToast("已清空全部记录，重新开始");
+    }
+
+    /* 保留外形重测：仅保留名字、性别、年龄、身高、体型、习惯、站位、天赋与特质 */
+    function resetKeepBody() {
+      clearTimeout(window._autoNextTimer);
+      expandFromBookmark();
+      const kept = {
+        name: state.name,
+        gender: state.gender,
+        age: state.age,
+        heightCm: state.heightCm,
+        appearanceMark: state.appearanceMark,
+        build: state.build,
+        habit: state.habit,
+        style: state.style,
+        talentGrade: state.talentGrade,
+        talentRolled: state.talentRolled,
+        innateTrait: state.innateTrait,
+        flaw: state.flaw,
+        nightMode: state.nightMode
+      };
+      clearDraft();
+      state = Object.assign(createDefaultState(), kept, { entryMode: "quiz" });
+      syncStaticControlsFromState();
+      goStep(3);
+      showToast("已保留外形与底子，从第一题重新测验");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    initSelectors();
+  </script>
+</body>
+</html>
