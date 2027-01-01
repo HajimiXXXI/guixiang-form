@@ -1244,21 +1244,11 @@
         </details>
 
         <div class="result-hero" style="padding:12px 13px;">
-          <div class="field-title" style="font-size:0.86rem;margin-bottom:7px;">AI 对性格的介入深度与导出篇幅</div>
-          <div class="seg-row">
-            <button type="button" class="seg-btn selected" id="aiDepthStrictBtn" onclick="setAiDepth('strict')">
-              <strong>仅作外在印象</strong>
-              绝不代写主角内心与决策
-            </button>
-            <button type="button" class="seg-btn" id="aiDepthSoftBtn" onclick="setAiDepth('soft')">
-              <strong>轻微融入旁白</strong>
-              允许按基调微调环境氛围
-            </button>
-          </div>
+          <div class="field-title" style="font-size:0.86rem;margin-bottom:7px;">导出篇幅</div>
           <div class="seg-row" style="margin-bottom:0;">
             <button type="button" class="seg-btn selected" id="lenStdBtn" onclick="setExportLen('standard')">
               <strong>标准短事实</strong>
-              约 7 行完整开局边界
+              约 6 行完整开局事实
             </button>
             <button type="button" class="seg-btn" id="lenMiniBtn" onclick="setExportLen('mini')">
               <strong>极简三行版</strong>
@@ -1783,7 +1773,6 @@
         talentRolled: false,
         innateTrait: "plain_grit",
         flaw: "none",
-        aiDepth: "strict",
         exportLen: "standard",
         nightMode: false,
         collapsedToBookmark: false,
@@ -2039,13 +2028,6 @@
       showToast(`盲盒肉穿完成：${state.name}（${state.talentGrade}级 ${TALENT_GRADES[state.talentGrade].name}）`);
     }
 
-    function setAiDepth(mode) {
-      state.aiDepth = mode;
-      document.getElementById("aiDepthStrictBtn").classList.toggle("selected", mode === "strict");
-      document.getElementById("aiDepthSoftBtn").classList.toggle("selected", mode === "soft");
-      saveDraft();
-    }
-
     function setExportLen(len) {
       state.exportLen = len;
       document.getElementById("lenStdBtn").classList.toggle("selected", len === "standard");
@@ -2102,7 +2084,6 @@
       document.getElementById("charName").value = state.name || "";
       const appEl = document.getElementById("appearanceMarkInput");
       if (appEl) appEl.value = state.appearanceMark || "";
-      setAiDepth(state.aiDepth || "strict");
       setExportLen(state.exportLen || "standard");
       setEntryMode(state.entryMode);
       ["genderOptions:gender", "ageOptions:age", "buildOptions:build", "habitOptions:habit", "styleOptions:style"].forEach(pair => {
@@ -2865,24 +2846,19 @@
       const markStr = (state.appearanceMark || "").trim() ? `，外貌特征：${state.appearanceMark.trim()}` : "";
       const flawObj = HUMAN_FLAWS[state.flaw] || HUMAN_FLAWS.none;
       const flawStr = state.flaw && state.flaw !== "none" ? `小毛病：${flawObj.name}（${flawObj.desc}）。` : "";
-      const depthBoundary = state.aiDepth === "soft"
-        ? "旁人只根据肉眼可见的模样和言行做出反应；允许将性格基调轻微融入环境旁白氛围，但绝不替玩家说话、做决定、入队、接任队长，也不提前透露未公开的秘密设定。"
-        : "性格仅作外在印象参考，严禁代写主角心理独白或情绪结论；旁人只根据肉眼可见的模样和言行做出反应，绝不替玩家说话、决定、入队、接任队长，也不提前透露未公开的秘密设定。";
-
       const stdLines = [
         `【开局确认】${displayName}，${state.gender}，${ageInfo.short}（${ageInfo.label}），身高 ${state.heightCm} cm（${guildEval.heightInfo.label}），${buildMap[state.build]}${markStr}。只穿着${clothes}（没有防护效果，身上也没有任何原本世界的随身物品）。原本世界的记忆几乎完全想不起来了。`,
         `【初见印象】${ageInfo.firstImpression}。`,
         `【保留痕迹】${reflex.short}${restLine ? `；${restLine}` : ""}。${flawStr}`,
         `【身体与学习底子】学习天赋 ${talent.shortFact}。${innate.exportFact}入城后较容易尝试的方向：${easyStr}${hardStr}（目前还没有加入任何公会，也不会任何战斗技能）。`,
         `【性格参考】${personaFact}`,
-        `【首幕切入】高塔地下密闭底层，地面仅余微弱法阵余光，面前是无护栏的悬空石制螺旋阶梯。开场先给出这个眼前动静后立刻停下：${reflex.firstEcho}`,
-        `【叙事边界】${depthBoundary}`
+        `【首幕切入】高塔地下密闭底层，地面仅余微弱法阵余光，面前是无护栏的悬空石制螺旋阶梯。开场先给出这个眼前动静后立刻停下：${reflex.firstEcho}`
       ];
 
       const miniLines = [
         `【主角】${displayName}（${state.gender}/${ageInfo.short}/${state.heightCm}cm/${buildMap[state.build]}${markStr}），仅穿${clothes}，无随身物品。学习天赋 ${talent.grade}级，特质「${innate.name}」${state.flaw !== "none" ? `，小毛病「${flawObj.name}」` : ""}，可优先尝试${easyStr}（均未入会未受训）。`,
         `【痕迹与性格】${reflex.short}。${personaFact}`,
-        `【开场与边界】高塔地下底层法阵余光与无护栏石阶，先抛出眼前动静后停下：${reflex.firstEcho} ${depthBoundary}`
+        `【首幕切入】高塔地下底层法阵余光与无护栏石阶，先抛出眼前动静后停下：${reflex.firstEcho}`
       ];
 
       document.getElementById("finalPrompt").value = (state.exportLen === "mini" ? miniLines : stdLines).join("\n");
